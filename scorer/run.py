@@ -5,6 +5,7 @@ import json
 import tempfile
 from pathlib import Path
 
+from adapters.cbomkit_theia import CbomkitTheiaAdapter
 from adapters.cdxgen import CdxgenAdapter
 from adapters.qcbom import QcbomAdapter
 from scorer.determinism import check_determinism
@@ -16,7 +17,7 @@ ROOT = Path(__file__).resolve().parents[1]
 
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run cbom-index benchmark")
-    parser.add_argument("--tool", choices=["qcbom", "cdxgen", "all"], default="all")
+    parser.add_argument("--tool", choices=["qcbom", "cdxgen", "cbomkit-theia", "all"], default="all")
     parser.add_argument("--suite", choices=["public", "hidden"], default="public")
     parser.add_argument("--keys-dir", type=Path, default=None, help="Override keys directory (required for hidden suite)")
     args = parser.parse_args()
@@ -30,6 +31,8 @@ def main() -> None:
         adapters.append(QcbomAdapter())
     if args.tool in ("cdxgen", "all"):
         adapters.append(CdxgenAdapter())
+    if args.tool in ("cbomkit-theia", "all"):
+        adapters.append(CbomkitTheiaAdapter())
 
     languages = ["python", "java"]
     results: dict = {"suite": args.suite, "tools": {}}

@@ -27,6 +27,19 @@
       "surfaces": ["dependencies", "reachables", "crypto-libraries"],
       "languages": ["python", "java", "javascript", "typescript", "go", "rust", "c"],
       "notes": "Run with --include-crypto --spec-version 1.6."
+    },
+    {
+      "id": "cbomkit-theia",
+      "name": "PQCA CBOMkit-theia",
+      "maintainer": "Post-Quantum Cryptography Alliance (Linux Foundation)",
+      "repo": "https://github.com/PQCA/cbomkit-theia",
+      "homepage": "https://github.com/PQCA/cbomkit-theia",
+      "license": "Apache-2.0",
+      "pinned_version": "1.3.0",
+      "adapter": "adapters/cbomkit_theia.py",
+      "surfaces": ["certificates", "keys", "secrets", "openssl-config"],
+      "languages": ["directory", "container"],
+      "notes": "Scans directories and images for certificates, keys, secrets, and configs (does not scan Python/Java source code)."
     }
   ]
 }

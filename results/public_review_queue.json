@@ -210,6 +210,164 @@
     "cdxgen": {
       "python": [],
       "java": []
+    },
+    "cbomkit-theia": {
+      "python": [
+        {
+          "algorithm": "ecdsa",
+          "raw_name": "ECDSA",
+          "asset_type": "algorithm",
+          "file": "certs/service-ec.crt",
+          "line": null,
+          "evidence": "ECDSA"
+        },
+        {
+          "algorithm": "sha-256",
+          "raw_name": "SHA-256",
+          "asset_type": "algorithm",
+          "file": "certs/service-ec.crt",
+          "line": null,
+          "evidence": "SHA-256"
+        },
+        {
+          "algorithm": "ecdsa-sha-256",
+          "raw_name": "ECDSA-SHA-256",
+          "asset_type": "algorithm",
+          "file": "certs/service-ec.crt",
+          "line": null,
+          "evidence": "ECDSA-SHA-256"
+        },
+        {
+          "algorithm": "ecdsa-secp256r1",
+          "raw_name": "ECDSA-secp256r1",
+          "asset_type": "algorithm",
+          "file": "certs/service-ec.crt",
+          "line": null,
+          "evidence": "ECDSA-secp256r1"
+        },
+        {
+          "algorithm": "ecdsa",
+          "raw_name": "ECDSA",
+          "asset_type": "related-crypto-material",
+          "file": "certs/service-ec.crt",
+          "line": null,
+          "evidence": "ECDSA"
+        },
+        {
+          "algorithm": "order-gateway-ec.local",
+          "raw_name": "order-gateway-ec.local",
+          "asset_type": "certificate",
+          "file": "certs/service-ec.crt",
+          "line": null,
+          "evidence": "order-gateway-ec.local"
+        },
+        {
+          "algorithm": "sha-256",
+          "raw_name": "SHA-256",
+          "asset_type": "algorithm",
+          "file": "certs/service-rsa.crt",
+          "line": null,
+          "evidence": "SHA-256"
+        },
+        {
+          "algorithm": "rsa-pkcs1-1.5-sha-256",
+          "raw_name": "RSA-PKCS1-1.5-SHA-256",
+          "asset_type": "algorithm",
+          "file": "certs/service-rsa.crt",
+          "line": null,
+          "evidence": "RSA-PKCS1-1.5-SHA-256"
+        },
+        {
+          "algorithm": "rsa-2048",
+          "raw_name": "RSA-2048",
+          "asset_type": "algorithm",
+          "file": "certs/service-rsa.crt",
+          "line": null,
+          "evidence": "RSA-2048"
+        },
+        {
+          "algorithm": "rsa-2048",
+          "raw_name": "RSA-2048",
+          "asset_type": "related-crypto-material",
+          "file": "certs/service-rsa.crt",
+          "line": null,
+          "evidence": "RSA-2048"
+        },
+        {
+          "algorithm": "order-gateway-rsa.local",
+          "raw_name": "order-gateway-rsa.local",
+          "asset_type": "certificate",
+          "file": "certs/service-rsa.crt",
+          "line": null,
+          "evidence": "order-gateway-rsa.local"
+        },
+        {
+          "algorithm": "ecdsa",
+          "raw_name": "ECDSA",
+          "asset_type": "related-crypto-material",
+          "file": "certs/service-ec.key",
+          "line": 0,
+          "evidence": "ECDSA"
+        },
+        {
+          "algorithm": "rsa-2048",
+          "raw_name": "RSA-2048",
+          "asset_type": "related-crypto-material",
+          "file": "certs/service-rsa.key",
+          "line": 0,
+          "evidence": "RSA-2048"
+        }
+      ],
+      "java": [
+        {
+          "algorithm": "sha-256",
+          "raw_name": "SHA-256",
+          "asset_type": "algorithm",
+          "file": "certs/gateway-rsa.crt",
+          "line": null,
+          "evidence": "SHA-256"
+        },
+        {
+          "algorithm": "rsa-pkcs1-1.5-sha-256",
+          "raw_name": "RSA-PKCS1-1.5-SHA-256",
+          "asset_type": "algorithm",
+          "file": "certs/gateway-rsa.crt",
+          "line": null,
+          "evidence": "RSA-PKCS1-1.5-SHA-256"
+        },
+        {
+          "algorithm": "rsa-2048",
+          "raw_name": "RSA-2048",
+          "asset_type": "algorithm",
+          "file": "certs/gateway-rsa.crt",
+          "line": null,
+          "evidence": "RSA-2048"
+        },
+        {
+          "algorithm": "rsa-2048",
+          "raw_name": "RSA-2048",
+          "asset_type": "related-crypto-material",
+          "file": "certs/gateway-rsa.crt",
+          "line": null,
+          "evidence": "RSA-2048"
+        },
+        {
+          "algorithm": "paycore-rsa.local",
+          "raw_name": "paycore-rsa.local",
+          "asset_type": "certificate",
+          "file": "certs/gateway-rsa.crt",
+          "line": null,
+          "evidence": "paycore-rsa.local"
+        },
+        {
+          "algorithm": "rsa-2048",
+          "raw_name": "RSA-2048",
+          "asset_type": "related-crypto-material",
+          "file": "certs/gateway-rsa.key",
+          "line": 0,
+          "evidence": "RSA-2048"
+        }
+      ]
     }
   }
 }

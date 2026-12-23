@@ -26,8 +26,8 @@ jobs:
 
       - name: Verify public & hidden test suites compile and pass
         run: |
-          python3 -m unittest discover -s suites/public/python/tests
-          python3 -m unittest discover -s suites/hidden/python/tests
+          PYTHONPATH=suites/public/python python3 -m unittest discover -s suites/public/python/tests
+          PYTHONPATH=suites/hidden/python python3 -m unittest discover -s suites/hidden/python/tests
           mkdir -p /tmp/java_pub /tmp/java_hid
           javac -d /tmp/java_pub $(find suites/public/java/src -name "*.java")
           java -cp /tmp/java_pub com.example.paycore.MainTest
