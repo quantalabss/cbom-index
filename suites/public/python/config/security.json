@@ -1,0 +1,8 @@
+{
+  "cipher": "AES-256-GCM",
+  "tls_version": "TLSv1.3",
+  "fallback_tls": "TLSv1.1",
+  "jwt_alg": "RS256",
+  "pqc_kem": "ML-KEM-1024",
+  "signature_key": "Ed25519"
+}

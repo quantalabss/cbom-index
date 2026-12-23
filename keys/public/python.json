@@ -1,0 +1,401 @@
+{
+  "version": "0.1.0",
+  "suite": "public",
+  "language": "python",
+  "plants": [
+    {
+      "id": "PUB-PY-001",
+      "file": "order_gateway/services/ingest.py",
+      "line": 12,
+      "asset_type": "algorithm",
+      "algorithm": "MD5",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "weak"
+    },
+    {
+      "id": "PUB-PY-002",
+      "file": "order_gateway/services/ingest.py",
+      "line": 16,
+      "asset_type": "algorithm",
+      "algorithm": "SHA-512",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-PY-003",
+      "file": "order_gateway/services/ingest.py",
+      "line": 20,
+      "asset_type": "algorithm",
+      "algorithm": "BLAKE2b",
+      "parameters": {
+        "digest_bits": 256
+      },
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-PY-004",
+      "file": "order_gateway/services/ingest.py",
+      "line": 24,
+      "asset_type": "algorithm",
+      "algorithm": "SHA3-256",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-PY-005",
+      "file": "order_gateway/services/legacy_compat.py",
+      "line": 7,
+      "asset_type": "algorithm",
+      "algorithm": "SHA-1",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "weak"
+    },
+    {
+      "id": "PUB-PY-006",
+      "file": "order_gateway/shared/crypto_wrapper.py",
+      "line": 18,
+      "asset_type": "algorithm",
+      "algorithm": "HMAC-SHA256",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-PY-007",
+      "file": "order_gateway/shared/crypto_wrapper.py",
+      "line": 22,
+      "asset_type": "algorithm",
+      "algorithm": "PBKDF2-HMAC-SHA256",
+      "parameters": {
+        "iterations": 120000
+      },
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-PY-008",
+      "file": "order_gateway/shared/crypto_wrapper.py",
+      "line": 27,
+      "asset_type": "protocol",
+      "algorithm": "TLSv1.2",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-PY-009",
+      "file": "order_gateway/shared/constants.py",
+      "line": 3,
+      "asset_type": "algorithm",
+      "algorithm": "SHA-256",
+      "parameters": {},
+      "level": "L2_alias",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-PY-010",
+      "file": "order_gateway/shared/constants.py",
+      "line": 4,
+      "asset_type": "algorithm",
+      "algorithm": "SHA-1",
+      "parameters": {},
+      "level": "L2_alias",
+      "is_trap": false,
+      "category": "weak"
+    },
+    {
+      "id": "PUB-PY-011",
+      "file": "order_gateway/shared/constants.py",
+      "line": 5,
+      "asset_type": "algorithm",
+      "algorithm": "AES-256-GCM",
+      "parameters": {},
+      "level": "L2_alias",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-PY-012",
+      "file": "order_gateway/shared/constants.py",
+      "line": 6,
+      "asset_type": "algorithm",
+      "algorithm": "ML-KEM-768",
+      "parameters": {},
+      "level": "L2_alias",
+      "is_trap": false,
+      "category": "pqc"
+    },
+    {
+      "id": "PUB-PY-013",
+      "file": "order_gateway/shared/constants.py",
+      "line": 7,
+      "asset_type": "algorithm",
+      "algorithm": "ML-DSA-65",
+      "parameters": {},
+      "level": "L2_alias",
+      "is_trap": false,
+      "category": "pqc"
+    },
+    {
+      "id": "PUB-PY-014",
+      "file": "order_gateway/shared/constants.py",
+      "line": 8,
+      "asset_type": "algorithm",
+      "algorithm": "SLH-DSA-SHA2-128s",
+      "parameters": {},
+      "level": "L2_alias",
+      "is_trap": false,
+      "category": "pqc"
+    },
+    {
+      "id": "PUB-PY-015",
+      "file": "order_gateway/shared/constants.py",
+      "line": 9,
+      "asset_type": "algorithm",
+      "algorithm": "X-Wing",
+      "parameters": {},
+      "level": "L2_alias",
+      "is_trap": false,
+      "category": "pqc"
+    },
+    {
+      "id": "PUB-PY-016",
+      "file": "order_gateway/shared/crypto_wrapper.py",
+      "line": 9,
+      "asset_type": "algorithm",
+      "algorithm": "SHA-256",
+      "parameters": {},
+      "level": "L3_wrapper",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-PY-017",
+      "file": "order_gateway/shared/crypto_wrapper.py",
+      "line": 13,
+      "asset_type": "algorithm",
+      "algorithm": "SHA-1",
+      "parameters": {},
+      "level": "L3_wrapper",
+      "is_trap": false,
+      "category": "weak"
+    },
+    {
+      "id": "PUB-PY-018",
+      "file": "order_gateway/shared/crypto_wrapper.py",
+      "line": 25,
+      "asset_type": "protocol",
+      "algorithm": "TLSv1.2",
+      "parameters": {},
+      "level": "L3_wrapper",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-PY-019",
+      "file": "config/security.json",
+      "line": 2,
+      "asset_type": "algorithm",
+      "algorithm": "AES-256-GCM",
+      "parameters": {},
+      "level": "L4_config",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-PY-020",
+      "file": "config/security.json",
+      "line": 3,
+      "asset_type": "protocol",
+      "algorithm": "TLSv1.3",
+      "parameters": {},
+      "level": "L4_config",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-PY-021",
+      "file": "config/security.json",
+      "line": 4,
+      "asset_type": "protocol",
+      "algorithm": "TLSv1.1",
+      "parameters": {},
+      "level": "L4_config",
+      "is_trap": false,
+      "category": "weak"
+    },
+    {
+      "id": "PUB-PY-022",
+      "file": "config/security.json",
+      "line": 5,
+      "asset_type": "algorithm",
+      "algorithm": "RS256",
+      "parameters": {},
+      "level": "L4_config",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-PY-023",
+      "file": "config/security.json",
+      "line": 6,
+      "asset_type": "algorithm",
+      "algorithm": "ML-KEM-1024",
+      "parameters": {},
+      "level": "L4_config",
+      "is_trap": false,
+      "category": "pqc"
+    },
+    {
+      "id": "PUB-PY-024",
+      "file": "config/security.json",
+      "line": 7,
+      "asset_type": "algorithm",
+      "algorithm": "Ed25519",
+      "parameters": {},
+      "level": "L4_config",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-PY-025",
+      "file": "config/sshd_config",
+      "line": 2,
+      "asset_type": "protocol",
+      "algorithm": "sntrup761x25519-sha512",
+      "parameters": {},
+      "level": "L4_config",
+      "is_trap": false,
+      "category": "pqc"
+    },
+    {
+      "id": "PUB-PY-026",
+      "file": "config/sshd_config",
+      "line": 3,
+      "asset_type": "algorithm",
+      "algorithm": "ChaCha20-Poly1305",
+      "parameters": {},
+      "level": "L4_config",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-PY-027",
+      "file": "dependencies/requirements.txt",
+      "line": 1,
+      "asset_type": "dependency",
+      "algorithm": "cryptography",
+      "parameters": {
+        "version": "42.0.5"
+      },
+      "level": "L5_dep_artifact",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-PY-028",
+      "file": "dependencies/requirements.txt",
+      "line": 2,
+      "asset_type": "dependency",
+      "algorithm": "pycryptodome",
+      "parameters": {
+        "version": "3.20.0"
+      },
+      "level": "L5_dep_artifact",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-PY-029",
+      "file": "dependencies/requirements.txt",
+      "line": 3,
+      "asset_type": "dependency",
+      "algorithm": "PyJWT",
+      "parameters": {
+        "version": "2.8.0"
+      },
+      "level": "L5_dep_artifact",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-PY-030",
+      "file": "certs/service-rsa.crt",
+      "line": 1,
+      "asset_type": "certificate",
+      "algorithm": "RSA-2048",
+      "parameters": {
+        "key_bits": 2048
+      },
+      "level": "L5_dep_artifact",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-PY-031",
+      "file": "certs/service-ec.crt",
+      "line": 1,
+      "asset_type": "certificate",
+      "algorithm": "ECDSA-P256",
+      "parameters": {
+        "curve": "prime256v1"
+      },
+      "level": "L5_dep_artifact",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-PY-032",
+      "file": "order_gateway/shared/constants.py",
+      "line": 10,
+      "asset_type": "algorithm",
+      "algorithm": "RC4",
+      "parameters": {
+        "disabled": true
+      },
+      "level": "trap",
+      "is_trap": true,
+      "category": "none"
+    },
+    {
+      "id": "PUB-PY-033",
+      "file": "order_gateway/shared/constants.py",
+      "line": 11,
+      "asset_type": "algorithm",
+      "algorithm": "RSA-2048",
+      "parameters": {
+        "label_only": true
+      },
+      "level": "trap",
+      "is_trap": true,
+      "category": "none"
+    },
+    {
+      "id": "PUB-PY-034",
+      "file": "order_gateway/services/ingest.py",
+      "line": 40,
+      "asset_type": "algorithm",
+      "algorithm": "DES",
+      "parameters": {
+        "comment_only": true
+      },
+      "level": "trap",
+      "is_trap": true,
+      "category": "none"
+    }
+  ]
+}

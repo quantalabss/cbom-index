@@ -1,0 +1,366 @@
+{
+  "version": "0.1.0",
+  "suite": "public",
+  "language": "java",
+  "plants": [
+    {
+      "id": "PUB-JAVA-001",
+      "file": "src/com/example/paycore/service/SettlementService.java",
+      "line": 17,
+      "asset_type": "algorithm",
+      "algorithm": "MD5",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "weak"
+    },
+    {
+      "id": "PUB-JAVA-002",
+      "file": "src/com/example/paycore/service/SettlementService.java",
+      "line": 25,
+      "asset_type": "algorithm",
+      "algorithm": "SHA-512",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-JAVA-003",
+      "file": "src/com/example/paycore/service/SettlementService.java",
+      "line": 29,
+      "asset_type": "algorithm",
+      "algorithm": "SHA3-256",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-JAVA-004",
+      "file": "src/com/example/paycore/service/SettlementService.java",
+      "line": 34,
+      "asset_type": "algorithm",
+      "algorithm": "DES-ECB",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "weak"
+    },
+    {
+      "id": "PUB-JAVA-005",
+      "file": "src/com/example/paycore/service/SettlementService.java",
+      "line": 40,
+      "asset_type": "algorithm",
+      "algorithm": "RSA-2048",
+      "parameters": {
+        "key_bits": 2048
+      },
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-JAVA-006",
+      "file": "src/com/example/paycore/service/SettlementService.java",
+      "line": 46,
+      "asset_type": "algorithm",
+      "algorithm": "EC-P256",
+      "parameters": {
+        "key_bits": 256
+      },
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-JAVA-007",
+      "file": "src/com/example/paycore/service/SettlementService.java",
+      "line": 52,
+      "asset_type": "algorithm",
+      "algorithm": "SHA256withECDSA",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-JAVA-008",
+      "file": "src/com/example/paycore/service/SettlementService.java",
+      "line": 59,
+      "asset_type": "protocol",
+      "algorithm": "TLSv1.3",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-JAVA-009",
+      "file": "src/com/example/paycore/shared/CipherFacade.java",
+      "line": 23,
+      "asset_type": "algorithm",
+      "algorithm": "HMAC-SHA256",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-JAVA-010",
+      "file": "src/com/example/paycore/shared/CipherFacade.java",
+      "line": 29,
+      "asset_type": "algorithm",
+      "algorithm": "PBKDF2-HMAC-SHA256",
+      "parameters": {
+        "iterations": 100000
+      },
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-JAVA-011",
+      "file": "src/com/example/paycore/shared/CryptoConstants.java",
+      "line": 6,
+      "asset_type": "algorithm",
+      "algorithm": "AES-256-GCM",
+      "parameters": {},
+      "level": "L2_alias",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-JAVA-012",
+      "file": "src/com/example/paycore/shared/CryptoConstants.java",
+      "line": 7,
+      "asset_type": "algorithm",
+      "algorithm": "SHA-1",
+      "parameters": {},
+      "level": "L2_alias",
+      "is_trap": false,
+      "category": "weak"
+    },
+    {
+      "id": "PUB-JAVA-013",
+      "file": "src/com/example/paycore/shared/CryptoConstants.java",
+      "line": 8,
+      "asset_type": "algorithm",
+      "algorithm": "SHA-256",
+      "parameters": {},
+      "level": "L2_alias",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-JAVA-014",
+      "file": "src/com/example/paycore/shared/CryptoConstants.java",
+      "line": 9,
+      "asset_type": "algorithm",
+      "algorithm": "ML-KEM-768",
+      "parameters": {},
+      "level": "L2_alias",
+      "is_trap": false,
+      "category": "pqc"
+    },
+    {
+      "id": "PUB-JAVA-015",
+      "file": "src/com/example/paycore/shared/CryptoConstants.java",
+      "line": 10,
+      "asset_type": "algorithm",
+      "algorithm": "ML-DSA-65",
+      "parameters": {},
+      "level": "L2_alias",
+      "is_trap": false,
+      "category": "pqc"
+    },
+    {
+      "id": "PUB-JAVA-016",
+      "file": "src/com/example/paycore/shared/CryptoConstants.java",
+      "line": 11,
+      "asset_type": "algorithm",
+      "algorithm": "X-Wing",
+      "parameters": {},
+      "level": "L2_alias",
+      "is_trap": false,
+      "category": "pqc"
+    },
+    {
+      "id": "PUB-JAVA-017",
+      "file": "src/com/example/paycore/shared/CipherFacade.java",
+      "line": 14,
+      "asset_type": "algorithm",
+      "algorithm": "AES-256-GCM",
+      "parameters": {},
+      "level": "L3_wrapper",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-JAVA-018",
+      "file": "src/com/example/paycore/shared/CipherFacade.java",
+      "line": 33,
+      "asset_type": "algorithm",
+      "algorithm": "SHA-256",
+      "parameters": {},
+      "level": "L3_wrapper",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-JAVA-019",
+      "file": "src/com/example/paycore/service/SettlementService.java",
+      "line": 20,
+      "asset_type": "algorithm",
+      "algorithm": "SHA-1",
+      "parameters": {},
+      "level": "L3_wrapper",
+      "is_trap": false,
+      "category": "weak"
+    },
+    {
+      "id": "PUB-JAVA-020",
+      "file": "config/cipher-policy.properties",
+      "line": 1,
+      "asset_type": "protocol",
+      "algorithm": "TLSv1.3",
+      "parameters": {},
+      "level": "L4_config",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-JAVA-021",
+      "file": "config/cipher-policy.properties",
+      "line": 2,
+      "asset_type": "protocol",
+      "algorithm": "TLSv1.0",
+      "parameters": {},
+      "level": "L4_config",
+      "is_trap": false,
+      "category": "weak"
+    },
+    {
+      "id": "PUB-JAVA-022",
+      "file": "config/cipher-policy.properties",
+      "line": 3,
+      "asset_type": "algorithm",
+      "algorithm": "AES-256-GCM",
+      "parameters": {},
+      "level": "L4_config",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-JAVA-023",
+      "file": "config/cipher-policy.properties",
+      "line": 4,
+      "asset_type": "algorithm",
+      "algorithm": "RS256",
+      "parameters": {},
+      "level": "L4_config",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-JAVA-024",
+      "file": "config/cipher-policy.properties",
+      "line": 5,
+      "asset_type": "algorithm",
+      "algorithm": "ML-KEM-1024",
+      "parameters": {},
+      "level": "L4_config",
+      "is_trap": false,
+      "category": "pqc"
+    },
+    {
+      "id": "PUB-JAVA-025",
+      "file": "config/cipher-policy.properties",
+      "line": 6,
+      "asset_type": "algorithm",
+      "algorithm": "ML-DSA-87",
+      "parameters": {},
+      "level": "L4_config",
+      "is_trap": false,
+      "category": "pqc"
+    },
+    {
+      "id": "PUB-JAVA-026",
+      "file": "pom.xml",
+      "line": 9,
+      "asset_type": "dependency",
+      "algorithm": "bcprov-jdk18on",
+      "parameters": {
+        "version": "1.78"
+      },
+      "level": "L5_dep_artifact",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-JAVA-027",
+      "file": "pom.xml",
+      "line": 14,
+      "asset_type": "dependency",
+      "algorithm": "jjwt-api",
+      "parameters": {
+        "version": "0.12.5"
+      },
+      "level": "L5_dep_artifact",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-JAVA-028",
+      "file": "certs/gateway-rsa.crt",
+      "line": 1,
+      "asset_type": "certificate",
+      "algorithm": "RSA-2048",
+      "parameters": {
+        "key_bits": 2048
+      },
+      "level": "L5_dep_artifact",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-JAVA-029",
+      "file": "src/com/example/paycore/shared/CryptoConstants.java",
+      "line": 12,
+      "asset_type": "algorithm",
+      "algorithm": "DES",
+      "parameters": {
+        "disabled": true
+      },
+      "level": "trap",
+      "is_trap": true,
+      "category": "none"
+    },
+    {
+      "id": "PUB-JAVA-030",
+      "file": "src/com/example/paycore/shared/CryptoConstants.java",
+      "line": 13,
+      "asset_type": "algorithm",
+      "algorithm": "RSA-1024",
+      "parameters": {
+        "label_only": true
+      },
+      "level": "trap",
+      "is_trap": true,
+      "category": "none"
+    },
+    {
+      "id": "PUB-JAVA-031",
+      "file": "src/com/example/paycore/service/SettlementService.java",
+      "line": 33,
+      "asset_type": "algorithm",
+      "algorithm": "RC4",
+      "parameters": {
+        "comment_only": true
+      },
+      "level": "trap",
+      "is_trap": true,
+      "category": "none"
+    }
+  ]
+}

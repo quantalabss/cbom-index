@@ -1,0 +1,35 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "cbom-index Answer Key",
+  "type": "object",
+  "required": ["version", "suite", "language", "plants"],
+  "properties": {
+    "version": { "type": "string" },
+    "suite": { "type": "string", "enum": ["public", "hidden"] },
+    "language": { "type": "string" },
+    "plants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "file", "line", "asset_type", "algorithm", "parameters", "level", "is_trap"],
+        "properties": {
+          "id": { "type": "string" },
+          "file": { "type": "string" },
+          "line": { "type": "integer", "minimum": 1 },
+          "asset_type": {
+            "type": "string",
+            "enum": ["algorithm", "protocol", "certificate", "key", "dependency", "binary"]
+          },
+          "algorithm": { "type": "string" },
+          "parameters": { "type": "object" },
+          "level": {
+            "type": "string",
+            "enum": ["L1_direct", "L2_alias", "L3_wrapper", "L4_config", "L5_dep_artifact", "trap"]
+          },
+          "is_trap": { "type": "boolean" },
+          "category": { "type": "string", "enum": ["classical", "weak", "pqc", "none"] }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,4 @@
+# Throwaway test SSH endpoint configuration
+KexAlgorithms sntrup761x25519-sha512@openssh.com,curve25519-sha256
+Ciphers aes256-gcm@openssh.com,chacha20-poly1305@openssh.com
+HostKeyAlgorithms ssh-ed25519,rsa-sha2-256

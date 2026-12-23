@@ -1,0 +1,4 @@
+# Salted SHA-256 commitment for cbom-index hidden keys (version 0.1.0)
+# Salt is retained in quantalabss/cbom-index-keys until public key reveal.
+004337382816636c2d93c13631d40977546dda36696670739cc231fa6a1d023b  hidden/python.json
+e482c2dcbf7576d529820595ab0cb13c073bb1ad518783c880db2050c82bda0c  hidden/java.json
