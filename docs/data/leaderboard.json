@@ -1,0 +1,316 @@
+{
+  "benchmark_version": "0.1.0",
+  "suite": "public",
+  "tools": [
+    {
+      "id": "qcbom",
+      "name": "QCBOM",
+      "maintainer": "QuantaLabs Private Limited",
+      "repo": "https://github.com/quantalabss/qcbom",
+      "homepage": "https://www.quantacipher.com",
+      "license": "Proprietary (External Binary)",
+      "pinned_version": "0.2.0",
+      "adapter": "adapters/qcbom.py",
+      "surfaces": [
+        "source",
+        "dependencies",
+        "config",
+        "certificates",
+        "keys"
+      ],
+      "languages": [
+        "python",
+        "java",
+        "javascript",
+        "typescript",
+        "go",
+        "rust",
+        "c"
+      ],
+      "notes": "Built by QuantaLabs; invoked strictly as an external binary in cbom-index."
+    },
+    {
+      "id": "cdxgen",
+      "name": "OWASP CycloneDX cdxgen",
+      "maintainer": "OWASP CycloneDX",
+      "repo": "https://github.com/CycloneDX/cdxgen",
+      "homepage": "https://cyclonedx.github.io/cdxgen/",
+      "license": "Apache-2.0",
+      "pinned_version": "10.11.0",
+      "adapter": "adapters/cdxgen.py",
+      "surfaces": [
+        "dependencies",
+        "reachables",
+        "crypto-libraries"
+      ],
+      "languages": [
+        "python",
+        "java",
+        "javascript",
+        "typescript",
+        "go",
+        "rust",
+        "c"
+      ],
+      "notes": "Run with --include-crypto --spec-version 1.6."
+    }
+  ],
+  "leaderboard": [
+    {
+      "tool_id": "qcbom",
+      "tool_name": "QCBOM",
+      "maintainer": "QuantaLabs Private Limited",
+      "license": "Proprietary (External Binary)",
+      "version": "0.2.0",
+      "language": "python",
+      "plants": 31,
+      "tp": 5,
+      "recall": 0.1613,
+      "precision_vs_traps": 1.0,
+      "precision_conservative": 0.3125,
+      "unmatched_review": 11,
+      "deterministic": true,
+      "by_level": {
+        "L1_direct": {
+          "total": 8,
+          "matched": 2,
+          "recall": 0.25
+        },
+        "L2_alias": {
+          "total": 7,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L3_wrapper": {
+          "total": 3,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L4_config": {
+          "total": 8,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L5_dep_artifact": {
+          "total": 5,
+          "matched": 3,
+          "recall": 0.6
+        }
+      },
+      "by_asset_type": {
+        "algorithm": {
+          "total": 21,
+          "matched": 2,
+          "recall": 0.0952
+        },
+        "certificate": {
+          "total": 2,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "dependency": {
+          "total": 3,
+          "matched": 3,
+          "recall": 1.0
+        },
+        "protocol": {
+          "total": 5,
+          "matched": 0,
+          "recall": 0.0
+        }
+      }
+    },
+    {
+      "tool_id": "qcbom",
+      "tool_name": "QCBOM",
+      "maintainer": "QuantaLabs Private Limited",
+      "license": "Proprietary (External Binary)",
+      "version": "0.2.0",
+      "language": "java",
+      "plants": 28,
+      "tp": 5,
+      "recall": 0.1786,
+      "precision_vs_traps": 1.0,
+      "precision_conservative": 0.2632,
+      "unmatched_review": 14,
+      "deterministic": true,
+      "by_level": {
+        "L1_direct": {
+          "total": 10,
+          "matched": 3,
+          "recall": 0.3
+        },
+        "L2_alias": {
+          "total": 6,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L3_wrapper": {
+          "total": 3,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L4_config": {
+          "total": 6,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L5_dep_artifact": {
+          "total": 3,
+          "matched": 2,
+          "recall": 0.6667
+        }
+      },
+      "by_asset_type": {
+        "algorithm": {
+          "total": 22,
+          "matched": 2,
+          "recall": 0.0909
+        },
+        "certificate": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "dependency": {
+          "total": 2,
+          "matched": 2,
+          "recall": 1.0
+        },
+        "protocol": {
+          "total": 3,
+          "matched": 1,
+          "recall": 0.3333
+        }
+      }
+    },
+    {
+      "tool_id": "cdxgen",
+      "tool_name": "OWASP CycloneDX cdxgen",
+      "maintainer": "OWASP CycloneDX",
+      "license": "Apache-2.0",
+      "version": "10.11.0",
+      "language": "python",
+      "plants": 31,
+      "tp": 3,
+      "recall": 0.0968,
+      "precision_vs_traps": 1.0,
+      "precision_conservative": 1.0,
+      "unmatched_review": 0,
+      "deterministic": true,
+      "by_level": {
+        "L1_direct": {
+          "total": 8,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L2_alias": {
+          "total": 7,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L3_wrapper": {
+          "total": 3,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L4_config": {
+          "total": 8,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L5_dep_artifact": {
+          "total": 5,
+          "matched": 3,
+          "recall": 0.6
+        }
+      },
+      "by_asset_type": {
+        "algorithm": {
+          "total": 21,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "certificate": {
+          "total": 2,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "dependency": {
+          "total": 3,
+          "matched": 3,
+          "recall": 1.0
+        },
+        "protocol": {
+          "total": 5,
+          "matched": 0,
+          "recall": 0.0
+        }
+      }
+    },
+    {
+      "tool_id": "cdxgen",
+      "tool_name": "OWASP CycloneDX cdxgen",
+      "maintainer": "OWASP CycloneDX",
+      "license": "Apache-2.0",
+      "version": "10.11.0",
+      "language": "java",
+      "plants": 28,
+      "tp": 2,
+      "recall": 0.0714,
+      "precision_vs_traps": 1.0,
+      "precision_conservative": 1.0,
+      "unmatched_review": 0,
+      "deterministic": true,
+      "by_level": {
+        "L1_direct": {
+          "total": 10,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L2_alias": {
+          "total": 6,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L3_wrapper": {
+          "total": 3,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L4_config": {
+          "total": 6,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L5_dep_artifact": {
+          "total": 3,
+          "matched": 2,
+          "recall": 0.6667
+        }
+      },
+      "by_asset_type": {
+        "algorithm": {
+          "total": 22,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "certificate": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "dependency": {
+          "total": 2,
+          "matched": 2,
+          "recall": 1.0
+        },
+        "protocol": {
+          "total": 3,
+          "matched": 0,
+          "recall": 0.0
+        }
+      }
+    }
+  ]
+}

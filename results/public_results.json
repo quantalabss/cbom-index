@@ -9,7 +9,7 @@
             "deterministic": true,
             "sha256_run1": "910e041dfece0f9502d837288399b42d715a0334a334dcc00d086bc453513ad4",
             "sha256_run2": "910e041dfece0f9502d837288399b42d715a0334a334dcc00d086bc453513ad4",
-            "duration_sec_run1": 0.013,
+            "duration_sec_run1": 0.011,
             "duration_sec_run2": 0.011
           },
           "score": {
@@ -107,8 +107,8 @@
             "deterministic": true,
             "sha256_run1": "db468e9d873f49dfcb7490b7e23213d1696cdff49a947704784e655e617d8b85",
             "sha256_run2": "db468e9d873f49dfcb7490b7e23213d1696cdff49a947704784e655e617d8b85",
-            "duration_sec_run1": 0.012,
-            "duration_sec_run2": 0.015
+            "duration_sec_run1": 0.01,
+            "duration_sec_run2": 0.01
           },
           "score": {
             "total_plants": 28,
@@ -207,8 +207,8 @@
             "deterministic": true,
             "sha256_run1": "70d9bf9ab7a924cd8cd35b99259ccd70c04473cb57b27e10ce1209702c155f42",
             "sha256_run2": "70d9bf9ab7a924cd8cd35b99259ccd70c04473cb57b27e10ce1209702c155f42",
-            "duration_sec_run1": 2.3,
-            "duration_sec_run2": 2.064
+            "duration_sec_run1": 2.004,
+            "duration_sec_run2": 1.947
           },
           "score": {
             "total_plants": 31,
@@ -307,8 +307,8 @@
             "deterministic": true,
             "sha256_run1": "0400b7c4a763014d3554e3212829e1491c2bab41d601c2568fc758861f2a30b4",
             "sha256_run2": "0400b7c4a763014d3554e3212829e1491c2bab41d601c2568fc758861f2a30b4",
-            "duration_sec_run1": 2.044,
-            "duration_sec_run2": 2.054
+            "duration_sec_run1": 8.371,
+            "duration_sec_run2": 8.093
           },
           "score": {
             "total_plants": 28,

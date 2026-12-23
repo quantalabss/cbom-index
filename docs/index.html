@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>cbom-index — Open Benchmark for CBOM Discovery Tools</title>
+  <style>
+    :root {
+      --bg: #F5F2EB;
+      --card: #FAF8F3;
+      --ink: #1A1715;
+      --muted: #5C564F;
+      --accent: #A64B2A;
+      --border: #E5E0D4;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+    }
+    .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 20px 80px; }
+    .eyebrow {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      margin-bottom: 10px;
+    }
+    h1 { font-family: Georgia, serif; font-size: 40px; margin: 0 0 12px; line-height: 1.1; }
+    h2 { font-family: Georgia, serif; font-size: 24px; margin: 36px 0 14px; }
+    p.lead { font-size: 17px; color: var(--muted); max-width: 720px; margin: 0 0 24px; }
+    .disclosure {
+      background: #EFECE5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      font-size: 13.5px;
+      margin-bottom: 28px;
+    }
+    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+    .btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--ink);
+      cursor: pointer;
+      font-size: 12px;
+      font-family: ui-monospace, monospace;
+      text-transform: uppercase;
+    }
+    .btn.active { background: var(--ink); color: var(--card); border-color: var(--ink); }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow-x: auto;
+      margin-bottom: 24px;
+    }
+    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
+    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
+    th {
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      background: #F0ECE3;
+    }
+    tr:last-child td { border-bottom: none; }
+    .mono { font-family: ui-monospace, monospace; font-size: 12.5px; }
+    .pill {
+      display: inline-block;
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-family: ui-monospace, monospace;
+      font-size: 11px;
+      border: 1px solid var(--border);
+      background: #EFECE5;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .tool-card { padding: 18px; }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="eyebrow">QuantaLabs Open Benchmark · <span id="bench-ver">v0.1.0</span></div>
+    <h1>cbom-index</h1>
+    <p class="lead">
+      Empirical precision, recall, trap resistance, and determinism benchmark for Cryptographic Bill of Materials (CBOM) discovery tools across multi-module applications.
+    </p>
+
+    <div class="disclosure">
+      <strong>Disclosure:</strong> QuantaLabs Private Limited builds both <strong>cbom-index</strong> and <strong>QCBOM</strong>. QCBOM is invoked strictly as an external pinned binary, unmatched findings go to a public review queue rather than automatic false positives, and hidden test keys are locked via salted SHA-256 commitments before scoring.
+    </div>
+
+    <h2>Accuracy Leaderboard (Public Suite)</h2>
+    <div class="controls">
+      <button class="btn active" data-lang="all">All Languages</button>
+      <button class="btn" data-lang="python">Python</button>
+      <button class="btn" data-lang="java">Java</button>
+    </div>
+
+    <div class="card">
+      <table>
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>Version</th>
+            <th>Language</th>
+            <th>TP / Plants</th>
+            <th>Recall</th>
+            <th>Precision (vs Traps)</th>
+            <th>L1 Direct</th>
+            <th>L2–L4</th>
+            <th>L5 Deps/Certs</th>
+            <th>Review</th>
+            <th>Deterministic</th>
+          </tr>
+        </thead>
+        <tbody id="lb-body">
+          <tr><td colspan="11">Loading benchmark data...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>Registered CBOM Tools</h2>
+    <div id="tools-grid" class="grid"></div>
+  </div>
+
+  <script>
+    async function init() {
+      const res = await fetch("./data/leaderboard.json");
+      const data = await res.json();
+      document.getElementById("bench-ver").textContent = "v" + data.benchmark_version;
+
+      const pct = (v) => (v * 100).toFixed(1) + "%";
+      const sumLevel = (byLevel, keys) => {
+        let tot = 0, hit = 0;
+        for (const k of keys) {
+          if (byLevel[k]) { tot += byLevel[k].total; hit += byLevel[k].matched; }
+        }
+        return tot ? `${hit}/${tot}` : "0/0";
+      };
+
+      const renderRows = (langFilter) => {
+        const tbody = document.getElementById("lb-body");
+        const rows = data.leaderboard.filter((r) => langFilter === "all" || r.language === langFilter);
+        tbody.innerHTML = rows.map((r) => `
+          <tr>
+            <td><strong>${r.tool_name}</strong></td>
+            <td class="mono">${r.version}</td>
+            <td class="mono">${r.language}</td>
+            <td class="mono">${r.tp} / ${r.plants}</td>
+            <td class="mono"><strong>${pct(r.recall)}</strong></td>
+            <td class="mono">${pct(r.precision_vs_traps)}</td>
+            <td class="mono">${sumLevel(r.by_level, ["L1_direct"])}</td>
+            <td class="mono">${sumLevel(r.by_level, ["L2_alias", "L3_wrapper", "L4_config"])}</td>
+            <td class="mono">${sumLevel(r.by_level, ["L5_dep_artifact"])}</td>
+            <td class="mono">${r.unmatched_review}</td>
+            <td><span class="pill">${r.deterministic ? "Yes" : "No"}</span></td>
+          </tr>
+        `).join("");
+      };
+
+      document.querySelectorAll(".btn[data-lang]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll(".btn[data-lang]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          renderRows(btn.dataset.lang);
+        });
+      });
+      renderRows("all");
+
+      document.getElementById("tools-grid").innerHTML = data.tools.map((t) => `
+        <div class="card tool-card">
+          <div class="eyebrow">${t.license}</div>
+          <h3 style="margin:0 0 6px;font-family:Georgia,serif;">${t.name} <span class="mono">v${t.pinned_version}</span></h3>
+          <p style="font-size:13px;color:var(--muted);margin:0 0 10px;">${t.notes}</p>
+          <div style="font-size:12px;" class="mono">
+            <a href="${t.repo}" target="_blank" rel="noopener">Repository</a> ·
+            <a href="${t.homepage}" target="_blank" rel="noopener">Website</a>
+          </div>
+        </div>
+      `).join("");
+    }
+    init();
+  </script>
+</body>
+</html>

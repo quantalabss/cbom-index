@@ -1,0 +1,32 @@
+{
+  "schema_version": "1.0",
+  "benchmark_version": "0.1.0",
+  "tools": [
+    {
+      "id": "qcbom",
+      "name": "QCBOM",
+      "maintainer": "QuantaLabs Private Limited",
+      "repo": "https://github.com/quantalabss/qcbom",
+      "homepage": "https://www.quantacipher.com",
+      "license": "Proprietary (External Binary)",
+      "pinned_version": "0.2.0",
+      "adapter": "adapters/qcbom.py",
+      "surfaces": ["source", "dependencies", "config", "certificates", "keys"],
+      "languages": ["python", "java", "javascript", "typescript", "go", "rust", "c"],
+      "notes": "Built by QuantaLabs; invoked strictly as an external binary in cbom-index."
+    },
+    {
+      "id": "cdxgen",
+      "name": "OWASP CycloneDX cdxgen",
+      "maintainer": "OWASP CycloneDX",
+      "repo": "https://github.com/CycloneDX/cdxgen",
+      "homepage": "https://cyclonedx.github.io/cdxgen/",
+      "license": "Apache-2.0",
+      "pinned_version": "10.11.0",
+      "adapter": "adapters/cdxgen.py",
+      "surfaces": ["dependencies", "reachables", "crypto-libraries"],
+      "languages": ["python", "java", "javascript", "typescript", "go", "rust", "c"],
+      "notes": "Run with --include-crypto --spec-version 1.6."
+    }
+  ]
+}

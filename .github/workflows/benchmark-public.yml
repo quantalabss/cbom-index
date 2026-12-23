@@ -1,0 +1,49 @@
+name: Public Benchmark & Integrity Check
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+jobs:
+  verify-and-bench-public:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python, Java, Node
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Verify public & hidden test suites compile and pass
+        run: |
+          python3 -m unittest discover -s suites/public/python/tests
+          python3 -m unittest discover -s suites/hidden/python/tests
+          mkdir -p /tmp/java_pub /tmp/java_hid
+          javac -d /tmp/java_pub $(find suites/public/java/src -name "*.java")
+          java -cp /tmp/java_pub com.example.paycore.MainTest
+          javac -d /tmp/java_hid $(find suites/hidden/java/src -name "*.java")
+          java -cp /tmp/java_hid com.example.vaultsync.MainTest
+
+      - name: Install pinned cdxgen
+        run: npm install -g @cyclonedx/cdxgen@10.11.0
+
+      - name: Run public benchmark (cdxgen)
+        env:
+          CDXGEN_BIN: cdxgen
+        run: python3 -m scorer.run --tool cdxgen --suite public
+
+      - name: Upload public benchmark report
+        uses: actions/upload-artifact@v4
+        with:
+          name: public-benchmark-results
+          path: results/public_*
