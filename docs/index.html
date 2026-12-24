@@ -3,104 +3,128 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>cbom-index — Open Benchmark &amp; Index for CBOM Tools</title>
+  <title>cbom-index | Open Benchmark and Index for CBOM Discovery Tools</title>
   <style>
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      padding: 36px 16px 64px;
-      background: #f3f3f3;
-      color: #111111;
-      font-family: "Georgia", "Times New Roman", serif;
-      line-height: 1.6;
-    }
-    .paper {
-      max-width: 920px;
-      margin: 0 auto;
+      padding: 0;
       background: #ffffff;
-      border: 1px solid #d0d0d0;
-      padding: 56px 56px 64px;
+      color: #111111;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      line-height: 1.65;
     }
-    @media (max-width: 720px) {
-      .paper { padding: 28px 18px 40px; }
-    }
-    .doc-meta {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      text-transform: uppercase;
-      letter-spacing: 0.1em;
-      color: #444444;
+    header {
       border-bottom: 2px solid #000000;
-      padding-bottom: 10px;
-      margin-bottom: 24px;
+      padding: 20px 32px;
+      background: #ffffff;
+    }
+    .header-inner {
+      max-width: 1240px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
+      align-items: baseline;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 12px;
+    }
+    .brand {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: #000000;
+      text-decoration: none;
+    }
+    nav {
+      display: flex;
+      gap: 20px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+    }
+    nav a { color: #111111; text-decoration: none; }
+    nav a:hover { text-decoration: underline; }
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 40px 32px 72px;
+    }
+    @media (max-width: 720px) {
+      header, .container { padding-left: 18px; padding-right: 18px; }
+    }
+    .hero {
+      padding-bottom: 28px;
+      border-bottom: 1px solid #d4d4d4;
+      margin-bottom: 32px;
     }
     h1 {
-      font-size: 32px;
+      font-size: 34px;
       font-weight: 700;
-      margin: 0 0 10px;
-      line-height: 1.15;
+      margin: 0 0 12px;
+      line-height: 1.2;
       color: #000000;
     }
-    p.subtitle {
+    .lead {
       font-size: 16px;
       color: #333333;
-      margin: 0 0 22px;
+      max-width: 860px;
+      margin: 0 0 18px;
     }
-    h2 {
-      font-size: 19px;
-      font-weight: 700;
-      margin: 34px 0 12px;
-      padding-bottom: 4px;
-      border-bottom: 1px solid #cccccc;
-      color: #000000;
-    }
-    p, li { font-size: 14.5px; color: #1a1a1a; }
-    ul { padding-left: 20px; margin: 8px 0 16px; }
-    li { margin-bottom: 6px; }
-    .note {
-      border-left: 3px solid #000000;
+    .disclosure {
+      border: 1px solid #000000;
       background: #fafafa;
-      padding: 12px 16px;
-      margin: 18px 0 28px;
+      padding: 14px 18px;
       font-size: 13.5px;
       color: #222222;
+      max-width: 980px;
     }
+    h2 {
+      font-size: 21px;
+      font-weight: 700;
+      margin: 40px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #000000;
+      color: #000000;
+    }
+    h3 {
+      font-size: 16px;
+      font-weight: 700;
+      margin: 22px 0 8px;
+      color: #000000;
+    }
+    p, li { font-size: 14.5px; color: #222222; }
+    ul { padding-left: 20px; margin: 8px 0 18px; }
+    li { margin-bottom: 8px; }
     .controls {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       flex-wrap: wrap;
-      margin: 12px 0 14px;
+      margin: 14px 0 16px;
     }
     .btn {
-      padding: 5px 11px;
+      padding: 6px 12px;
       border: 1px solid #000000;
       background: #ffffff;
       color: #000000;
       cursor: pointer;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
+      font-size: 11.5px;
       text-transform: uppercase;
     }
     .btn.active {
       background: #000000;
       color: #ffffff;
     }
-    .table-wrap { overflow-x: auto; margin-bottom: 18px; }
+    .table-wrap { overflow-x: auto; margin-bottom: 24px; }
     table {
       width: 100%;
       border-collapse: collapse;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      font-size: 12.5px;
+      font-size: 13px;
     }
     th, td {
-      padding: 9px 10px;
+      padding: 10px 10px;
       text-align: left;
-      border-bottom: 1px solid #dddddd;
-      white-space: nowrap;
+      border-bottom: 1px solid #e0e0e0;
     }
     thead th {
       border-top: 2px solid #000000;
@@ -110,121 +134,178 @@
       text-transform: uppercase;
       letter-spacing: 0.04em;
       color: #000000;
-      background: #ffffff;
+      background: #fafafa;
+      white-space: nowrap;
     }
+    tbody tr:hover { background: #fafafa; }
     tbody tr:last-child td { border-bottom: 2px solid #000000; }
     .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
-    .num { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    .tools-list { width: 100%; }
+    .num { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; white-space: nowrap; }
+    .two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 28px;
+      margin-top: 12px;
+    }
+    .box {
+      border: 1px solid #d4d4d4;
+      padding: 18px 20px;
+      background: #ffffff;
+    }
     a { color: #000000; text-decoration: underline; }
-    .footer {
-      margin-top: 40px;
-      padding-top: 14px;
-      border-top: 1px solid #cccccc;
+    footer {
+      border-top: 1px solid #d4d4d4;
+      padding: 20px 32px;
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11.5px;
+      font-size: 12px;
       color: #444444;
+    }
+    .footer-inner {
+      max-width: 1240px;
+      margin: 0 auto;
       display: flex;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 8px;
+      gap: 12px;
     }
   </style>
 </head>
 <body>
-  <main class="paper">
-    <div class="doc-meta">
-      <span>CBOM-INDEX · TECHNICAL BENCHMARK REPORT</span>
-      <span id="bench-ver">v0.1.0</span>
+  <header>
+    <div class="header-inner">
+      <a class="brand" href="./">cbom-index <span id="bench-ver" class="mono" style="font-weight:400;color:#444444;">v0.1.0</span></a>
+      <nav>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#methodology">Methodology</a>
+        <a href="#tools">Indexed Tools</a>
+        <a href="#contribute">Submit a Tool</a>
+        <a href="https://github.com/quantalabss/cbom-index" target="_blank" rel="noopener">GitHub</a>
+      </nav>
     </div>
+  </header>
 
-    <h1>cbom-index: Open Benchmark for CBOM Discovery Tools</h1>
-    <p class="subtitle">
-      An empirical, reproducible index measuring recall, trap resistance, multi-language coverage, and output determinism across Cryptographic Bill of Materials (CBOM) scanners.
-    </p>
+  <main class="container">
+    <section class="hero">
+      <h1>Open Benchmark and Index for CBOM Discovery Tools</h1>
+      <p class="lead">
+        cbom-index measures what Cryptographic Bill of Materials (CBOM) scanners actually detect, miss, and falsely report across multi-module applications in Python, Java, JavaScript/TypeScript, Go, C, and Rust. Every tool is evaluated with pinned versions, negative traps, and determinism checks.
+      </p>
+      <div class="disclosure">
+        <strong>Disclosure and Integrity:</strong> QuantaLabs Private Limited maintains both <strong>cbom-index</strong> and <strong>QCBOM</strong>. QCBOM is invoked strictly as an external pinned binary with zero source copied. Hidden suite answer keys are stored in a separate private repository (<code>quantalabss/cbom-index-keys</code>) and locked with salted SHA-256 commitments in <code>keys/hidden.sha256</code> before scoring so no tool can tune against hidden cases.
+      </div>
+    </section>
 
-    <div class="note">
-      <strong>Disclosure &amp; Integrity:</strong> QuantaLabs Private Limited maintains both <strong>cbom-index</strong> and <strong>QCBOM</strong>. QCBOM is executed strictly as an external pinned binary with zero source copied. Hidden suite answer keys live in a private repository (<code>quantalabss/cbom-index-keys</code>) locked with salted SHA-256 commitments before scoring so no tool can tune against hidden cases.
-    </div>
+    <section id="leaderboard">
+      <h2>1. Accuracy Leaderboard (Public Suite)</h2>
+      <p>
+        Select <strong>All Languages</strong> to compare each tool's combined score across all tested languages, or select a specific language to inspect per-language recall, trap precision, and discovery level breakdowns.
+      </p>
+      <div class="controls">
+        <button class="btn active" data-lang="all">All Languages</button>
+        <button class="btn" data-lang="python">Python</button>
+        <button class="btn" data-lang="java">Java</button>
+        <button class="btn" data-lang="javascript">JavaScript / TS</button>
+        <button class="btn" data-lang="go">Go</button>
+        <button class="btn" data-lang="c">C (OpenSSL)</button>
+        <button class="btn" data-lang="rust">Rust</button>
+      </div>
 
-    <h2>1. Accuracy Leaderboard (Public Suite)</h2>
-    <div class="controls">
-      <button class="btn active" data-lang="all">All</button>
-      <button class="btn" data-lang="python">Python</button>
-      <button class="btn" data-lang="java">Java</button>
-      <button class="btn" data-lang="javascript">JavaScript / TS</button>
-      <button class="btn" data-lang="go">Go</button>
-      <button class="btn" data-lang="c">C (OpenSSL)</button>
-      <button class="btn" data-lang="rust">Rust</button>
-    </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>Version</th>
+              <th>Coverage</th>
+              <th class="num">TP / Plants</th>
+              <th class="num">Recall</th>
+              <th class="num">Precision (Traps)</th>
+              <th>L1 Direct</th>
+              <th>L2 to L4</th>
+              <th>L5 Deps/Certs</th>
+              <th class="num">Review</th>
+              <th>Deterministic</th>
+            </tr>
+          </thead>
+          <tbody id="lb-body">
+            <tr><td colspan="11">Loading benchmark data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr>
-            <th>Tool</th>
-            <th>Version</th>
-            <th>Language</th>
-            <th class="num">TP / Plants</th>
-            <th class="num">Recall</th>
-            <th class="num">Precision (Traps)</th>
-            <th>L1 Direct</th>
-            <th>L2–L4</th>
-            <th>L5 Deps/Certs</th>
-            <th class="num">Review</th>
-            <th>Deterministic</th>
-          </tr>
-        </thead>
-        <tbody id="lb-body">
-          <tr><td colspan="11">Loading benchmark data...</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <section id="methodology">
+      <h2>2. Indexing and Evaluation Methodology</h2>
+      <p>
+        Real-world CBOM scanners often report high accuracy on isolated single-file snippets while missing cross-file wrappers or flagging comments as active cryptography. cbom-index evaluates tools across realistic multi-file applications under uniform rules:
+      </p>
+      <div class="two-col">
+        <div class="box">
+          <h3>Five Discovery Levels (L1 to L5)</h3>
+          <ul>
+            <li><strong>L1 Direct calls:</strong> Standard library, JCA, OpenSSL EVP, RustCrypto, Go <code>crypto/*</code>, Node <code>crypto</code>, and NIST PQC primitives (<code>ML-KEM</code>, <code>ML-DSA</code>).</li>
+            <li><strong>L2 Aliases and constants:</strong> Imported constants, variable reassignments, and module aliases across files.</li>
+            <li><strong>L3 Cross-file wrappers:</strong> Helper facades and wrapper functions that hide cryptographic calls behind internal APIs.</li>
+            <li><strong>L4 Config and environment:</strong> JSON, YAML, <code>.properties</code>, and TLS/SSH configuration files.</li>
+            <li><strong>L5 Dependencies and certificates:</strong> Package manifests (<code>requirements.txt</code>, <code>pom.xml</code>, <code>package.json</code>, <code>go.mod</code>, <code>Cargo.toml</code>, <code>CMakeLists.txt</code>) and test X.509 certificates.</li>
+          </ul>
+        </div>
+        <div class="box">
+          <h3>Traps, Review Queue, and Determinism</h3>
+          <ul>
+            <li><strong>Negative traps:</strong> Commented-out code (such as <code>/* MD5 is not used */</code>), disabled feature flags, and look-alike identifiers. Any triggered trap counts directly as a False Positive against <em>Precision (Traps)</em>.</li>
+            <li><strong>Fair review queue:</strong> Unmatched findings outside planted traps go to <code>results/&lt;suite&gt;_review_queue.json</code> for human review instead of penalizing precision automatically.</li>
+            <li><strong>Determinism check:</strong> Every tool runs twice per suite. Random UUIDs, <code>serialNumber</code>, and <code>timestamp</code> fields are normalized, and output SHA-256 digests must match identically.</li>
+            <li><strong>Public vs hidden suites:</strong> Public suites validate PRs and local runs; hidden suites use neutral-named applications with private keys verified against <code>keys/hidden.sha256</code>.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
 
-    <h2>2. Evaluation Conditions</h2>
-    <ul>
-      <li><strong>L1 Direct calls:</strong> Standard library, JCA, OpenSSL EVP, RustCrypto, Go <code>crypto/*</code>, Node <code>crypto</code>, and PQC calls (<code>ML-KEM</code>, <code>ML-DSA</code>).</li>
-      <li><strong>L2 Aliases &amp; constants:</strong> Imported constants, variable assignments, and module aliases across files.</li>
-      <li><strong>L3 Cross-file wrappers:</strong> Helper facades and wrapper functions across modules.</li>
-      <li><strong>L4 Config &amp; environment:</strong> JSON, YAML, <code>.properties</code>, and TLS/SSH configuration files.</li>
-      <li><strong>L5 Dependencies &amp; certificates:</strong> Package manifests (<code>requirements.txt</code>, <code>pom.xml</code>, <code>package.json</code>, <code>go.mod</code>, <code>Cargo.toml</code>, <code>CMakeLists.txt</code>) and test X.509 certificates.</li>
-      <li><strong>Negative traps:</strong> Commented-out crypto (<code>/* MD5 is not used */</code>), disabled flags, and look-alike identifiers. Triggered traps count directly against <em>Precision (Traps)</em>.</li>
-      <li><strong>Determinism:</strong> Every tool runs twice per suite; <code>serialNumber</code>, <code>timestamp</code>, and random UUIDs are normalized, and SHA-256 digests must match.</li>
-    </ul>
+    <section id="tools">
+      <h2>3. Indexed CBOM Tools</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>Maintainer</th>
+              <th>Pinned Version</th>
+              <th>License</th>
+              <th>Discovery Surfaces</th>
+              <th>Links</th>
+            </tr>
+          </thead>
+          <tbody id="tools-body">
+            <tr><td colspan="6">Loading registered tools...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
 
-    <h2>3. Indexed CBOM Tools</h2>
-    <div class="table-wrap">
-      <table class="tools-list">
-        <thead>
-          <tr>
-            <th>Tool</th>
-            <th>Maintainer</th>
-            <th>Version</th>
-            <th>License</th>
-            <th>Notes</th>
-            <th>Links</th>
-          </tr>
-        </thead>
-        <tbody id="tools-body">
-          <tr><td colspan="6">Loading registered tools...</td></tr>
-        </tbody>
-      </table>
-    </div>
+    <section id="contribute">
+      <h2>4. Submit a Tool or Public Test Case</h2>
+      <p>
+        Open-source and commercial CBOM or PQC discovery tools are welcome on cbom-index. To add your tool or update a pinned version:
+      </p>
+      <ul>
+        <li>Fork <code>quantalabss/cbom-index</code> and add an adapter in <code>adapters/&lt;tool&gt;.py</code> plus a pinned entry in <code>tools.json</code>.</li>
+        <li>Open a Pull Request using the <strong>Add Tool</strong> template. GitHub Actions automatically runs your adapter on the public suite.</li>
+        <li>To contribute new test cases or languages, use the <strong>Add Public Test</strong> template with runnable code and matching entries in <code>keys/public/&lt;lang&gt;.json</code>.</li>
+      </ul>
+    </section>
+  </main>
 
-    <h2>4. Submit a Tool or Public Test Case</h2>
-    <p>
-      Any open-source or commercial CBOM tool can be indexed via a pull request adding <code>adapters/&lt;tool&gt;.py</code> and a pinned entry in <code>tools.json</code>. Public suites run in CI on every pull request; hidden suite runs are verified against <code>keys/hidden.sha256</code>.
-    </p>
-
-    <div class="footer">
-      <span>Apache-2.0 · quantalabss/cbom-index</span>
+  <footer>
+    <div class="footer-inner">
+      <span>Apache-2.0 License · quantalabss/cbom-index</span>
       <span><a href="https://github.com/quantalabss/cbom-index" target="_blank" rel="noopener">GitHub Repository</a></span>
     </div>
-  </main>
+  </footer>
 
   <script>
     async function init() {
-      const res = await fetch("./data/leaderboard.json");
+      const res = await fetch("./data/leaderboard.json", { cache: "no-store" });
       const data = await res.json();
       document.getElementById("bench-ver").textContent = "v" + data.benchmark_version;
 
@@ -317,7 +398,7 @@
           <td>${t.maintainer}</td>
           <td class="mono">${t.pinned_version}</td>
           <td class="mono">${t.license}</td>
-          <td style="white-space:normal;min-width:220px;">${t.notes}</td>
+          <td>${t.notes}</td>
           <td class="mono">
             <a href="${t.repo}" target="_blank" rel="noopener">Repo</a> ·
             <a href="${t.homepage}" target="_blank" rel="noopener">Site</a>
