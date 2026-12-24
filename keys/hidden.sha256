@@ -2,3 +2,7 @@
 # Salt is retained in quantalabss/cbom-index-keys until public key reveal.
 004337382816636c2d93c13631d40977546dda36696670739cc231fa6a1d023b  hidden/python.json
 e482c2dcbf7576d529820595ab0cb13c073bb1ad518783c880db2050c82bda0c  hidden/java.json
+e796179c3519ae7f7d984f2475ea1851b6cc3047d0fca9ee9d315ac30a0f5c69  hidden/javascript.json
+5d28141a1dabc6820b330bac645b78f03595c7e9ffd04910798cfa4611ce9a8f  hidden/go.json
+a35dee7367087d034502f033736678afac4f6b358d5931ae18ad38cff8d1f271  hidden/c.json
+1cb25b6ba245f23b42624078f6d4d8787a7a561a87d8d8a88a7e317361493688  hidden/rust.json
