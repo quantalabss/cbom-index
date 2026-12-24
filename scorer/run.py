@@ -38,8 +38,14 @@ def main() -> None:
         p.stem for p in keys_base.glob("*.json")
         if (ROOT / "suites" / args.suite / p.stem).is_dir()
     )
-    results: dict = {"suite": args.suite, "tools": {}}
-    review_queues: dict = {"suite": args.suite, "tools": {}}
+    results_path = ROOT / "results" / f"{args.suite}_results.json"
+    reviews_path = ROOT / "results" / f"{args.suite}_review_queue.json"
+    if args.tool != "all" and results_path.exists():
+        results: dict = json.loads(results_path.read_text(encoding="utf-8"))
+        review_queues: dict = json.loads(reviews_path.read_text(encoding="utf-8")) if reviews_path.exists() else {"suite": args.suite, "tools": {}}
+    else:
+        results = {"suite": args.suite, "tools": {}}
+        review_queues = {"suite": args.suite, "tools": {}}
 
     with tempfile.TemporaryDirectory(prefix="cbom-index-") as tmp:
         tmp_dir = Path(tmp)

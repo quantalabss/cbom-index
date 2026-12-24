@@ -345,6 +345,403 @@
           "recall": 1.0
         }
       }
+    },
+    {
+      "tool_id": "cdxgen",
+      "tool_name": "OWASP CycloneDX cdxgen",
+      "maintainer": "OWASP CycloneDX",
+      "license": "Apache-2.0",
+      "version": "10.11.0",
+      "language": "c",
+      "plants": 5,
+      "tp": 1,
+      "recall": 0.2,
+      "precision_vs_traps": 1.0,
+      "precision_conservative": 1.0,
+      "unmatched_review": 0,
+      "deterministic": true,
+      "by_level": {
+        "L1_direct": {
+          "total": 4,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L5_dep_artifact": {
+          "total": 1,
+          "matched": 1,
+          "recall": 1.0
+        }
+      },
+      "by_asset_type": {
+        "algorithm": {
+          "total": 4,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "dependency": {
+          "total": 1,
+          "matched": 1,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "tool_id": "cdxgen",
+      "tool_name": "OWASP CycloneDX cdxgen",
+      "maintainer": "OWASP CycloneDX",
+      "license": "Apache-2.0",
+      "version": "10.11.0",
+      "language": "go",
+      "plants": 5,
+      "tp": 0,
+      "recall": 0.0,
+      "precision_vs_traps": 0.0,
+      "precision_conservative": 0.0,
+      "unmatched_review": 1,
+      "deterministic": true,
+      "by_level": {
+        "L1_direct": {
+          "total": 5,
+          "matched": 0,
+          "recall": 0.0
+        }
+      },
+      "by_asset_type": {
+        "algorithm": {
+          "total": 5,
+          "matched": 0,
+          "recall": 0.0
+        }
+      }
+    },
+    {
+      "tool_id": "cdxgen",
+      "tool_name": "OWASP CycloneDX cdxgen",
+      "maintainer": "OWASP CycloneDX",
+      "license": "Apache-2.0",
+      "version": "10.11.0",
+      "language": "java",
+      "plants": 28,
+      "tp": 2,
+      "recall": 0.0714,
+      "precision_vs_traps": 1.0,
+      "precision_conservative": 1.0,
+      "unmatched_review": 0,
+      "deterministic": true,
+      "by_level": {
+        "L1_direct": {
+          "total": 10,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L2_alias": {
+          "total": 6,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L3_wrapper": {
+          "total": 3,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L4_config": {
+          "total": 6,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L5_dep_artifact": {
+          "total": 3,
+          "matched": 2,
+          "recall": 0.6667
+        }
+      },
+      "by_asset_type": {
+        "algorithm": {
+          "total": 22,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "certificate": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "dependency": {
+          "total": 2,
+          "matched": 2,
+          "recall": 1.0
+        },
+        "protocol": {
+          "total": 3,
+          "matched": 0,
+          "recall": 0.0
+        }
+      }
+    },
+    {
+      "tool_id": "cdxgen",
+      "tool_name": "OWASP CycloneDX cdxgen",
+      "maintainer": "OWASP CycloneDX",
+      "license": "Apache-2.0",
+      "version": "10.11.0",
+      "language": "javascript",
+      "plants": 7,
+      "tp": 0,
+      "recall": 0.0,
+      "precision_vs_traps": 0.0,
+      "precision_conservative": 0.0,
+      "unmatched_review": 0,
+      "deterministic": true,
+      "by_level": {
+        "L1_direct": {
+          "total": 4,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L2_alias": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L5_dep_artifact": {
+          "total": 2,
+          "matched": 0,
+          "recall": 0.0
+        }
+      },
+      "by_asset_type": {
+        "algorithm": {
+          "total": 5,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "dependency": {
+          "total": 2,
+          "matched": 0,
+          "recall": 0.0
+        }
+      }
+    },
+    {
+      "tool_id": "cdxgen",
+      "tool_name": "OWASP CycloneDX cdxgen",
+      "maintainer": "OWASP CycloneDX",
+      "license": "Apache-2.0",
+      "version": "10.11.0",
+      "language": "python",
+      "plants": 31,
+      "tp": 3,
+      "recall": 0.0968,
+      "precision_vs_traps": 1.0,
+      "precision_conservative": 1.0,
+      "unmatched_review": 0,
+      "deterministic": true,
+      "by_level": {
+        "L1_direct": {
+          "total": 8,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L2_alias": {
+          "total": 7,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L3_wrapper": {
+          "total": 3,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L4_config": {
+          "total": 8,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L5_dep_artifact": {
+          "total": 5,
+          "matched": 3,
+          "recall": 0.6
+        }
+      },
+      "by_asset_type": {
+        "algorithm": {
+          "total": 21,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "certificate": {
+          "total": 2,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "dependency": {
+          "total": 3,
+          "matched": 3,
+          "recall": 1.0
+        },
+        "protocol": {
+          "total": 5,
+          "matched": 0,
+          "recall": 0.0
+        }
+      }
+    },
+    {
+      "tool_id": "cdxgen",
+      "tool_name": "OWASP CycloneDX cdxgen",
+      "maintainer": "OWASP CycloneDX",
+      "license": "Apache-2.0",
+      "version": "10.11.0",
+      "language": "rust",
+      "plants": 5,
+      "tp": 0,
+      "recall": 0.0,
+      "precision_vs_traps": 0.0,
+      "precision_conservative": 0.0,
+      "unmatched_review": 6,
+      "deterministic": true,
+      "by_level": {
+        "L1_direct": {
+          "total": 5,
+          "matched": 0,
+          "recall": 0.0
+        }
+      },
+      "by_asset_type": {
+        "algorithm": {
+          "total": 5,
+          "matched": 0,
+          "recall": 0.0
+        }
+      }
+    },
+    {
+      "tool_id": "cbomkit-theia",
+      "tool_name": "PQCA CBOMkit-theia",
+      "maintainer": "Post-Quantum Cryptography Alliance (Linux Foundation)",
+      "license": "Apache-2.0",
+      "version": "1.3.0",
+      "language": "python",
+      "plants": 31,
+      "tp": 1,
+      "recall": 0.0323,
+      "precision_vs_traps": 1.0,
+      "precision_conservative": 0.0714,
+      "unmatched_review": 13,
+      "deterministic": false,
+      "by_level": {
+        "L1_direct": {
+          "total": 8,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L2_alias": {
+          "total": 7,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L3_wrapper": {
+          "total": 3,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L4_config": {
+          "total": 8,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L5_dep_artifact": {
+          "total": 5,
+          "matched": 1,
+          "recall": 0.2
+        }
+      },
+      "by_asset_type": {
+        "algorithm": {
+          "total": 21,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "certificate": {
+          "total": 2,
+          "matched": 1,
+          "recall": 0.5
+        },
+        "dependency": {
+          "total": 3,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "protocol": {
+          "total": 5,
+          "matched": 0,
+          "recall": 0.0
+        }
+      }
+    },
+    {
+      "tool_id": "cbomkit-theia",
+      "tool_name": "PQCA CBOMkit-theia",
+      "maintainer": "Post-Quantum Cryptography Alliance (Linux Foundation)",
+      "license": "Apache-2.0",
+      "version": "1.3.0",
+      "language": "java",
+      "plants": 28,
+      "tp": 1,
+      "recall": 0.0357,
+      "precision_vs_traps": 1.0,
+      "precision_conservative": 0.1429,
+      "unmatched_review": 6,
+      "deterministic": false,
+      "by_level": {
+        "L1_direct": {
+          "total": 10,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L2_alias": {
+          "total": 6,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L3_wrapper": {
+          "total": 3,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L4_config": {
+          "total": 6,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L5_dep_artifact": {
+          "total": 3,
+          "matched": 1,
+          "recall": 0.3333
+        }
+      },
+      "by_asset_type": {
+        "algorithm": {
+          "total": 22,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "certificate": {
+          "total": 1,
+          "matched": 1,
+          "recall": 1.0
+        },
+        "dependency": {
+          "total": 2,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "protocol": {
+          "total": 3,
+          "matched": 0,
+          "recall": 0.0
+        }
+      }
     }
   ]
 }

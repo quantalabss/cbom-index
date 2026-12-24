@@ -13,6 +13,8 @@ Measures what CBOM scanners actually find, miss, and falsely flag across multi-l
 | Tool | Version | Languages | Plants | TP | Recall | Precision (vs Traps) | L1 Direct | L2–L4 | L5 Deps/Certs | Review Queue | Deterministic |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :---: | :---: | :---: | ---: | :---: |
 | **QCBOM** | `0.2.0` | `c, go, java, javascript, python, rust` | 81 | 67 | **82.7%** | 97.1% | 33/36 | 26/34 | 8/11 | 82 | Yes |
+| **OWASP CycloneDX cdxgen** | `10.11.0` | `c, go, java, javascript, python, rust` | 81 | 6 | **7.4%** | 100.0% | 0/36 | 0/34 | 6/11 | 7 | Yes |
+| **PQCA CBOMkit-theia** | `1.3.0` | `python, java` | 59 | 2 | **3.4%** | 100.0% | 0/18 | 0/33 | 2/8 | 19 | No |
 <!-- LEADERBOARD:END -->
 
 ---
