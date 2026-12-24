@@ -3,124 +3,175 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>cbom-index — Open Benchmark for CBOM Discovery Tools</title>
+  <title>cbom-index — Open Benchmark &amp; Index for CBOM Tools</title>
   <style>
-    :root {
-      --bg: #F5F2EB;
-      --card: #FAF8F3;
-      --ink: #1A1715;
-      --muted: #5C564F;
-      --accent: #A64B2A;
-      --border: #E5E0D4;
-    }
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--ink);
-      line-height: 1.55;
+      padding: 36px 16px 64px;
+      background: #f3f3f3;
+      color: #111111;
+      font-family: "Georgia", "Times New Roman", serif;
+      line-height: 1.6;
     }
-    .wrap { max-width: 1080px; margin: 0 auto; padding: 48px 20px 80px; }
-    .eyebrow {
+    .paper {
+      max-width: 920px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #d0d0d0;
+      padding: 56px 56px 64px;
+    }
+    @media (max-width: 720px) {
+      .paper { padding: 28px 18px 40px; }
+    }
+    .doc-meta {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-    h1 { font-family: Georgia, serif; font-size: 40px; margin: 0 0 12px; line-height: 1.1; }
-    h2 { font-family: Georgia, serif; font-size: 24px; margin: 36px 0 14px; }
-    p.lead { font-size: 17px; color: var(--muted); max-width: 720px; margin: 0 0 24px; }
-    .disclosure {
-      background: #EFECE5;
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 14px 18px;
-      font-size: 13.5px;
-      margin-bottom: 28px;
-    }
-    .controls { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
-    .btn {
-      padding: 8px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--border);
-      background: var(--card);
-      color: var(--ink);
-      cursor: pointer;
-      font-size: 12px;
-      font-family: ui-monospace, monospace;
-      text-transform: uppercase;
-    }
-    .btn.active { background: var(--ink); color: var(--card); border-color: var(--ink); }
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow-x: auto;
+      letter-spacing: 0.1em;
+      color: #444444;
+      border-bottom: 2px solid #000000;
+      padding-bottom: 10px;
       margin-bottom: 24px;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 13.5px; }
-    th, td { padding: 12px 14px; text-align: left; border-bottom: 1px solid var(--border); }
-    th {
-      font-family: ui-monospace, monospace;
+    h1 {
+      font-size: 32px;
+      font-weight: 700;
+      margin: 0 0 10px;
+      line-height: 1.15;
+      color: #000000;
+    }
+    p.subtitle {
+      font-size: 16px;
+      color: #333333;
+      margin: 0 0 22px;
+    }
+    h2 {
+      font-size: 19px;
+      font-weight: 700;
+      margin: 34px 0 12px;
+      padding-bottom: 4px;
+      border-bottom: 1px solid #cccccc;
+      color: #000000;
+    }
+    p, li { font-size: 14.5px; color: #1a1a1a; }
+    ul { padding-left: 20px; margin: 8px 0 16px; }
+    li { margin-bottom: 6px; }
+    .note {
+      border-left: 3px solid #000000;
+      background: #fafafa;
+      padding: 12px 16px;
+      margin: 18px 0 28px;
+      font-size: 13.5px;
+      color: #222222;
+    }
+    .controls {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin: 12px 0 14px;
+    }
+    .btn {
+      padding: 5px 11px;
+      border: 1px solid #000000;
+      background: #ffffff;
+      color: #000000;
+      cursor: pointer;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.06em;
-      color: var(--muted);
-      background: #F0ECE3;
     }
-    tr:last-child td { border-bottom: none; }
-    .mono { font-family: ui-monospace, monospace; font-size: 12.5px; }
-    .pill {
-      display: inline-block;
-      padding: 2px 8px;
-      border-radius: 999px;
-      font-family: ui-monospace, monospace;
+    .btn.active {
+      background: #000000;
+      color: #ffffff;
+    }
+    .table-wrap { overflow-x: auto; margin-bottom: 18px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12.5px;
+    }
+    th, td {
+      padding: 9px 10px;
+      text-align: left;
+      border-bottom: 1px solid #dddddd;
+      white-space: nowrap;
+    }
+    thead th {
+      border-top: 2px solid #000000;
+      border-bottom: 1.5px solid #000000;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 11px;
-      border: 1px solid var(--border);
-      background: #EFECE5;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: #000000;
+      background: #ffffff;
     }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
-    .tool-card { padding: 18px; }
-    a { color: var(--accent); text-decoration: none; }
-    a:hover { text-decoration: underline; }
+    tbody tr:last-child td { border-bottom: 2px solid #000000; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; }
+    .num { text-align: right; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    .tools-list { width: 100%; }
+    a { color: #000000; text-decoration: underline; }
+    .footer {
+      margin-top: 40px;
+      padding-top: 14px;
+      border-top: 1px solid #cccccc;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11.5px;
+      color: #444444;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <div class="eyebrow">QuantaLabs Open Benchmark · <span id="bench-ver">v0.1.0</span></div>
-    <h1>cbom-index</h1>
-    <p class="lead">
-      Empirical precision, recall, trap resistance, and determinism benchmark for Cryptographic Bill of Materials (CBOM) discovery tools across multi-module applications.
+  <main class="paper">
+    <div class="doc-meta">
+      <span>CBOM-INDEX · TECHNICAL BENCHMARK REPORT</span>
+      <span id="bench-ver">v0.1.0</span>
+    </div>
+
+    <h1>cbom-index: Open Benchmark for CBOM Discovery Tools</h1>
+    <p class="subtitle">
+      An empirical, reproducible index measuring recall, trap resistance, multi-language coverage, and output determinism across Cryptographic Bill of Materials (CBOM) scanners.
     </p>
 
-    <div class="disclosure">
-      <strong>Disclosure:</strong> QuantaLabs Private Limited builds both <strong>cbom-index</strong> and <strong>QCBOM</strong>. QCBOM is invoked strictly as an external pinned binary, unmatched findings go to a public review queue rather than automatic false positives, and hidden test keys are locked via salted SHA-256 commitments before scoring.
+    <div class="note">
+      <strong>Disclosure &amp; Integrity:</strong> QuantaLabs Private Limited maintains both <strong>cbom-index</strong> and <strong>QCBOM</strong>. QCBOM is executed strictly as an external pinned binary with zero source copied. Hidden suite answer keys live in a private repository (<code>quantalabss/cbom-index-keys</code>) locked with salted SHA-256 commitments before scoring so no tool can tune against hidden cases.
     </div>
 
-    <h2>Accuracy Leaderboard (Public Suite)</h2>
+    <h2>1. Accuracy Leaderboard (Public Suite)</h2>
     <div class="controls">
-      <button class="btn active" data-lang="all">All Languages</button>
+      <button class="btn active" data-lang="all">All</button>
       <button class="btn" data-lang="python">Python</button>
       <button class="btn" data-lang="java">Java</button>
+      <button class="btn" data-lang="javascript">JavaScript / TS</button>
+      <button class="btn" data-lang="go">Go</button>
+      <button class="btn" data-lang="c">C (OpenSSL)</button>
+      <button class="btn" data-lang="rust">Rust</button>
     </div>
 
-    <div class="card">
+    <div class="table-wrap">
       <table>
         <thead>
           <tr>
             <th>Tool</th>
             <th>Version</th>
             <th>Language</th>
-            <th>TP / Plants</th>
-            <th>Recall</th>
-            <th>Precision (vs Traps)</th>
+            <th class="num">TP / Plants</th>
+            <th class="num">Recall</th>
+            <th class="num">Precision (Traps)</th>
             <th>L1 Direct</th>
             <th>L2–L4</th>
             <th>L5 Deps/Certs</th>
-            <th>Review</th>
+            <th class="num">Review</th>
             <th>Deterministic</th>
           </tr>
         </thead>
@@ -130,9 +181,46 @@
       </table>
     </div>
 
-    <h2>Registered CBOM Tools</h2>
-    <div id="tools-grid" class="grid"></div>
-  </div>
+    <h2>2. Evaluation Conditions</h2>
+    <ul>
+      <li><strong>L1 Direct calls:</strong> Standard library, JCA, OpenSSL EVP, RustCrypto, Go <code>crypto/*</code>, Node <code>crypto</code>, and PQC calls (<code>ML-KEM</code>, <code>ML-DSA</code>).</li>
+      <li><strong>L2 Aliases &amp; constants:</strong> Imported constants, variable assignments, and module aliases across files.</li>
+      <li><strong>L3 Cross-file wrappers:</strong> Helper facades and wrapper functions across modules.</li>
+      <li><strong>L4 Config &amp; environment:</strong> JSON, YAML, <code>.properties</code>, and TLS/SSH configuration files.</li>
+      <li><strong>L5 Dependencies &amp; certificates:</strong> Package manifests (<code>requirements.txt</code>, <code>pom.xml</code>, <code>package.json</code>, <code>go.mod</code>, <code>Cargo.toml</code>, <code>CMakeLists.txt</code>) and test X.509 certificates.</li>
+      <li><strong>Negative traps:</strong> Commented-out crypto (<code>/* MD5 is not used */</code>), disabled flags, and look-alike identifiers. Triggered traps count directly against <em>Precision (Traps)</em>.</li>
+      <li><strong>Determinism:</strong> Every tool runs twice per suite; <code>serialNumber</code>, <code>timestamp</code>, and random UUIDs are normalized, and SHA-256 digests must match.</li>
+    </ul>
+
+    <h2>3. Indexed CBOM Tools</h2>
+    <div class="table-wrap">
+      <table class="tools-list">
+        <thead>
+          <tr>
+            <th>Tool</th>
+            <th>Maintainer</th>
+            <th>Version</th>
+            <th>License</th>
+            <th>Notes</th>
+            <th>Links</th>
+          </tr>
+        </thead>
+        <tbody id="tools-body">
+          <tr><td colspan="6">Loading registered tools...</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>4. Submit a Tool or Public Test Case</h2>
+    <p>
+      Any open-source or commercial CBOM tool can be indexed via a pull request adding <code>adapters/&lt;tool&gt;.py</code> and a pinned entry in <code>tools.json</code>. Public suites run in CI on every pull request; hidden suite runs are verified against <code>keys/hidden.sha256</code>.
+    </p>
+
+    <div class="footer">
+      <span>Apache-2.0 · quantalabss/cbom-index</span>
+      <span><a href="https://github.com/quantalabss/cbom-index" target="_blank" rel="noopener">GitHub Repository</a></span>
+    </div>
+  </main>
 
   <script>
     async function init() {
@@ -152,19 +240,23 @@
       const renderRows = (langFilter) => {
         const tbody = document.getElementById("lb-body");
         const rows = data.leaderboard.filter((r) => langFilter === "all" || r.language === langFilter);
+        if (!rows.length) {
+          tbody.innerHTML = '<tr><td colspan="11">No benchmark results recorded for this language yet.</td></tr>';
+          return;
+        }
         tbody.innerHTML = rows.map((r) => `
           <tr>
             <td><strong>${r.tool_name}</strong></td>
             <td class="mono">${r.version}</td>
             <td class="mono">${r.language}</td>
-            <td class="mono">${r.tp} / ${r.plants}</td>
-            <td class="mono"><strong>${pct(r.recall)}</strong></td>
-            <td class="mono">${pct(r.precision_vs_traps)}</td>
+            <td class="num">${r.tp} / ${r.plants}</td>
+            <td class="num"><strong>${pct(r.recall)}</strong></td>
+            <td class="num">${pct(r.precision_vs_traps)}</td>
             <td class="mono">${sumLevel(r.by_level, ["L1_direct"])}</td>
             <td class="mono">${sumLevel(r.by_level, ["L2_alias", "L3_wrapper", "L4_config"])}</td>
             <td class="mono">${sumLevel(r.by_level, ["L5_dep_artifact"])}</td>
-            <td class="mono">${r.unmatched_review}</td>
-            <td><span class="pill">${r.deterministic ? "Yes" : "No"}</span></td>
+            <td class="num">${r.unmatched_review}</td>
+            <td class="mono">${r.deterministic ? "Yes" : "No"}</td>
           </tr>
         `).join("");
       };
@@ -178,16 +270,18 @@
       });
       renderRows("all");
 
-      document.getElementById("tools-grid").innerHTML = data.tools.map((t) => `
-        <div class="card tool-card">
-          <div class="eyebrow">${t.license}</div>
-          <h3 style="margin:0 0 6px;font-family:Georgia,serif;">${t.name} <span class="mono">v${t.pinned_version}</span></h3>
-          <p style="font-size:13px;color:var(--muted);margin:0 0 10px;">${t.notes}</p>
-          <div style="font-size:12px;" class="mono">
-            <a href="${t.repo}" target="_blank" rel="noopener">Repository</a> ·
-            <a href="${t.homepage}" target="_blank" rel="noopener">Website</a>
-          </div>
-        </div>
+      document.getElementById("tools-body").innerHTML = data.tools.map((t) => `
+        <tr>
+          <td><strong>${t.name}</strong></td>
+          <td>${t.maintainer}</td>
+          <td class="mono">${t.pinned_version}</td>
+          <td class="mono">${t.license}</td>
+          <td style="white-space:normal;min-width:220px;">${t.notes}</td>
+          <td class="mono">
+            <a href="${t.repo}" target="_blank" rel="noopener">Repo</a> ·
+            <a href="${t.homepage}" target="_blank" rel="noopener">Site</a>
+          </td>
+        </tr>
       `).join("");
     }
     init();

@@ -4,13 +4,240 @@
     "qcbom": {
       "version": "0.2.0",
       "languages": {
+        "c": {
+          "determinism": {
+            "deterministic": true,
+            "sha256_run1": "91f3a8bff14c4029d8069b0675f9eb18e0a6d490d99480694d62c37ebc318d83",
+            "sha256_run2": "91f3a8bff14c4029d8069b0675f9eb18e0a6d490d99480694d62c37ebc318d83",
+            "duration_sec_run1": 0.015,
+            "duration_sec_run2": 0.014
+          },
+          "score": {
+            "total_plants": 5,
+            "total_traps": 1,
+            "true_positives": 5,
+            "false_negatives": 0,
+            "trap_false_positives": 0,
+            "unmatched_for_review": 2,
+            "recall": 1.0,
+            "precision_vs_traps": 1.0,
+            "precision_conservative": 0.7143,
+            "by_level": {
+              "L1_direct": {
+                "total": 4,
+                "matched": 4,
+                "recall": 1.0
+              },
+              "L5_dep_artifact": {
+                "total": 1,
+                "matched": 1,
+                "recall": 1.0
+              }
+            },
+            "by_asset_type": {
+              "algorithm": {
+                "total": 4,
+                "matched": 4,
+                "recall": 1.0
+              },
+              "dependency": {
+                "total": 1,
+                "matched": 1,
+                "recall": 1.0
+              }
+            },
+            "missed_ids": [],
+            "trap_hits": []
+          }
+        },
+        "go": {
+          "determinism": {
+            "deterministic": true,
+            "sha256_run1": "fe7b1d8a6209975b15495cfaf27813aa11c717790f9b7577fed6aa978aa77daa",
+            "sha256_run2": "fe7b1d8a6209975b15495cfaf27813aa11c717790f9b7577fed6aa978aa77daa",
+            "duration_sec_run1": 0.015,
+            "duration_sec_run2": 0.014
+          },
+          "score": {
+            "total_plants": 5,
+            "total_traps": 1,
+            "true_positives": 4,
+            "false_negatives": 1,
+            "trap_false_positives": 0,
+            "unmatched_for_review": 5,
+            "recall": 0.8,
+            "precision_vs_traps": 1.0,
+            "precision_conservative": 0.4444,
+            "by_level": {
+              "L1_direct": {
+                "total": 5,
+                "matched": 4,
+                "recall": 0.8
+              }
+            },
+            "by_asset_type": {
+              "algorithm": {
+                "total": 5,
+                "matched": 4,
+                "recall": 0.8
+              }
+            },
+            "missed_ids": [
+              "PUB-GO-001"
+            ],
+            "trap_hits": []
+          }
+        },
+        "java": {
+          "determinism": {
+            "deterministic": true,
+            "sha256_run1": "31ce60926ec0c6a4084ad314c1e024f95b16128c33291feb647e3f1ac95f8bc5",
+            "sha256_run2": "31ce60926ec0c6a4084ad314c1e024f95b16128c33291feb647e3f1ac95f8bc5",
+            "duration_sec_run1": 0.02,
+            "duration_sec_run2": 0.019
+          },
+          "score": {
+            "total_plants": 28,
+            "total_traps": 3,
+            "true_positives": 24,
+            "false_negatives": 4,
+            "trap_false_positives": 1,
+            "unmatched_for_review": 29,
+            "recall": 0.8571,
+            "precision_vs_traps": 0.96,
+            "precision_conservative": 0.4444,
+            "by_level": {
+              "L1_direct": {
+                "total": 10,
+                "matched": 9,
+                "recall": 0.9
+              },
+              "L2_alias": {
+                "total": 6,
+                "matched": 6,
+                "recall": 1.0
+              },
+              "L3_wrapper": {
+                "total": 3,
+                "matched": 3,
+                "recall": 1.0
+              },
+              "L4_config": {
+                "total": 6,
+                "matched": 4,
+                "recall": 0.6667
+              },
+              "L5_dep_artifact": {
+                "total": 3,
+                "matched": 2,
+                "recall": 0.6667
+              }
+            },
+            "by_asset_type": {
+              "algorithm": {
+                "total": 22,
+                "matched": 19,
+                "recall": 0.8636
+              },
+              "certificate": {
+                "total": 1,
+                "matched": 0,
+                "recall": 0.0
+              },
+              "dependency": {
+                "total": 2,
+                "matched": 2,
+                "recall": 1.0
+              },
+              "protocol": {
+                "total": 3,
+                "matched": 3,
+                "recall": 1.0
+              }
+            },
+            "missed_ids": [
+              "PUB-JAVA-007",
+              "PUB-JAVA-023",
+              "PUB-JAVA-025",
+              "PUB-JAVA-028"
+            ],
+            "trap_hits": [
+              {
+                "trap_id": "PUB-JAVA-029",
+                "file": "src/com/example/paycore/shared/CryptoConstants.java",
+                "line": 12,
+                "finding": {
+                  "algorithm": "des",
+                  "raw_name": "DES",
+                  "asset_type": "algorithm",
+                  "file": "src/com/example/paycore/shared/CryptoConstants.java",
+                  "line": 12,
+                  "evidence": "DES"
+                }
+              }
+            ]
+          }
+        },
+        "javascript": {
+          "determinism": {
+            "deterministic": true,
+            "sha256_run1": "c8f20cfa6561366b83b9b940eaacc0d176ecbd6dcd865a5074f30cc6216c05d9",
+            "sha256_run2": "c8f20cfa6561366b83b9b940eaacc0d176ecbd6dcd865a5074f30cc6216c05d9",
+            "duration_sec_run1": 0.015,
+            "duration_sec_run2": 0.015
+          },
+          "score": {
+            "total_plants": 7,
+            "total_traps": 0,
+            "true_positives": 6,
+            "false_negatives": 1,
+            "trap_false_positives": 0,
+            "unmatched_for_review": 6,
+            "recall": 0.8571,
+            "precision_vs_traps": 1.0,
+            "precision_conservative": 0.5,
+            "by_level": {
+              "L1_direct": {
+                "total": 4,
+                "matched": 3,
+                "recall": 0.75
+              },
+              "L2_alias": {
+                "total": 1,
+                "matched": 1,
+                "recall": 1.0
+              },
+              "L5_dep_artifact": {
+                "total": 2,
+                "matched": 2,
+                "recall": 1.0
+              }
+            },
+            "by_asset_type": {
+              "algorithm": {
+                "total": 5,
+                "matched": 4,
+                "recall": 0.8
+              },
+              "dependency": {
+                "total": 2,
+                "matched": 2,
+                "recall": 1.0
+              }
+            },
+            "missed_ids": [
+              "PUB-JS-002"
+            ],
+            "trap_hits": []
+          }
+        },
         "python": {
           "determinism": {
             "deterministic": true,
             "sha256_run1": "34e3c42f67598a6f12ccbe7c0ac471ceae735c6c65ca840109828c56552562c6",
             "sha256_run2": "34e3c42f67598a6f12ccbe7c0ac471ceae735c6c65ca840109828c56552562c6",
             "duration_sec_run1": 0.019,
-            "duration_sec_run2": 0.019
+            "duration_sec_run2": 0.02
           },
           "score": {
             "total_plants": 31,
@@ -98,94 +325,40 @@
             ]
           }
         },
-        "java": {
+        "rust": {
           "determinism": {
             "deterministic": true,
-            "sha256_run1": "31ce60926ec0c6a4084ad314c1e024f95b16128c33291feb647e3f1ac95f8bc5",
-            "sha256_run2": "31ce60926ec0c6a4084ad314c1e024f95b16128c33291feb647e3f1ac95f8bc5",
-            "duration_sec_run1": 0.019,
+            "sha256_run1": "6921e78b5ffa21fc106413bf5cead71d32a199258fdf7defc291f80e2ba4269c",
+            "sha256_run2": "6921e78b5ffa21fc106413bf5cead71d32a199258fdf7defc291f80e2ba4269c",
+            "duration_sec_run1": 0.017,
             "duration_sec_run2": 0.018
           },
           "score": {
-            "total_plants": 28,
-            "total_traps": 3,
-            "true_positives": 24,
-            "false_negatives": 4,
-            "trap_false_positives": 1,
-            "unmatched_for_review": 29,
-            "recall": 0.8571,
-            "precision_vs_traps": 0.96,
-            "precision_conservative": 0.4444,
+            "total_plants": 5,
+            "total_traps": 1,
+            "true_positives": 5,
+            "false_negatives": 0,
+            "trap_false_positives": 0,
+            "unmatched_for_review": 7,
+            "recall": 1.0,
+            "precision_vs_traps": 1.0,
+            "precision_conservative": 0.4167,
             "by_level": {
               "L1_direct": {
-                "total": 10,
-                "matched": 9,
-                "recall": 0.9
-              },
-              "L2_alias": {
-                "total": 6,
-                "matched": 6,
+                "total": 5,
+                "matched": 5,
                 "recall": 1.0
-              },
-              "L3_wrapper": {
-                "total": 3,
-                "matched": 3,
-                "recall": 1.0
-              },
-              "L4_config": {
-                "total": 6,
-                "matched": 4,
-                "recall": 0.6667
-              },
-              "L5_dep_artifact": {
-                "total": 3,
-                "matched": 2,
-                "recall": 0.6667
               }
             },
             "by_asset_type": {
               "algorithm": {
-                "total": 22,
-                "matched": 19,
-                "recall": 0.8636
-              },
-              "certificate": {
-                "total": 1,
-                "matched": 0,
-                "recall": 0.0
-              },
-              "dependency": {
-                "total": 2,
-                "matched": 2,
-                "recall": 1.0
-              },
-              "protocol": {
-                "total": 3,
-                "matched": 3,
+                "total": 5,
+                "matched": 5,
                 "recall": 1.0
               }
             },
-            "missed_ids": [
-              "PUB-JAVA-007",
-              "PUB-JAVA-023",
-              "PUB-JAVA-025",
-              "PUB-JAVA-028"
-            ],
-            "trap_hits": [
-              {
-                "trap_id": "PUB-JAVA-029",
-                "file": "src/com/example/paycore/shared/CryptoConstants.java",
-                "line": 12,
-                "finding": {
-                  "algorithm": "des",
-                  "raw_name": "DES",
-                  "asset_type": "algorithm",
-                  "file": "src/com/example/paycore/shared/CryptoConstants.java",
-                  "line": 12,
-                  "evidence": "DES"
-                }
-              }
-            ]
+            "missed_ids": [],
+            "trap_hits": []
           }
         }
       }

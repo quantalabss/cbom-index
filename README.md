@@ -1,9 +1,9 @@
 # cbom-index
 
-**An open benchmark and accuracy index for Cryptographic Bill of Materials (CBOM) discovery tools.**  
-Measures what CBOM scanners find, miss, and wrongly report across multi-module applications.
+**The open benchmark and accuracy index for Cryptographic Bill of Materials (CBOM) discovery tools.**  
+Measures what CBOM scanners actually find, miss, and falsely flag across multi-language applications (`python`, `java`, `javascript`, `go`, `c`, `rust`) — including comment traps, aliases, wrappers, configs, dependencies, certificates, and determinism.
 
-> **Disclosure:** QuantaLabs Private Limited builds both **cbom-index** and **QCBOM**. To keep the benchmark fair and verifiable by outsiders, QCBOM is invoked strictly as an external pinned binary (`0.2.0`) with zero source copied, tests are never tuned to favour QCBOM, unmatched findings go to a review queue rather than automatic false positives, and hidden test keys are locked via salted SHA-256 commitments before scoring.
+> **Disclosure & Integrity:** QuantaLabs Private Limited maintains both **cbom-index** and **QCBOM**. QCBOM is invoked strictly as an external pinned binary (`0.2.0`) with zero source copied, tests are never tuned to favour QCBOM, unmatched findings go to a review queue rather than automatic false positives, and hidden test keys live in a private repository (`quantalabss/cbom-index-keys`) locked via salted SHA-256 commitments in `keys/hidden.sha256`.
 
 ---
 
@@ -12,12 +12,12 @@ Measures what CBOM scanners find, miss, and wrongly report across multi-module a
 <!-- LEADERBOARD:START -->
 | Tool | Version | Language | Plants | TP | Recall | Precision (vs Traps) | L1 Direct | L2–L4 | L5 Deps/Certs | Review Queue | Deterministic |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :---: | :---: | :---: | ---: | :---: |
-| **QCBOM** | `0.2.0` | `python` | 31 | 5 | **16.1%** | 100.0% | 2/8 | 0/18 | 3/5 | 11 | Yes |
-| **QCBOM** | `0.2.0` | `java` | 28 | 5 | **17.9%** | 100.0% | 3/10 | 0/15 | 2/3 | 14 | Yes |
-| **OWASP CycloneDX cdxgen** | `10.11.0` | `python` | 31 | 3 | **9.7%** | 100.0% | 0/8 | 0/18 | 3/5 | 0 | Yes |
-| **OWASP CycloneDX cdxgen** | `10.11.0` | `java` | 28 | 2 | **7.1%** | 100.0% | 0/10 | 0/15 | 2/3 | 0 | Yes |
-| **PQCA CBOMkit-theia** | `1.3.0` | `python` | 31 | 1 | **3.2%** | 100.0% | 0/8 | 0/18 | 1/5 | 13 | No |
-| **PQCA CBOMkit-theia** | `1.3.0` | `java` | 28 | 1 | **3.6%** | 100.0% | 0/10 | 0/15 | 1/3 | 6 | No |
+| **QCBOM** | `0.2.0` | `c` | 5 | 5 | **100.0%** | 100.0% | 4/4 | 0/0 | 1/1 | 2 | Yes |
+| **QCBOM** | `0.2.0` | `go` | 5 | 4 | **80.0%** | 100.0% | 4/5 | 0/0 | 0/0 | 5 | Yes |
+| **QCBOM** | `0.2.0` | `java` | 28 | 24 | **85.7%** | 96.0% | 9/10 | 13/15 | 2/3 | 29 | Yes |
+| **QCBOM** | `0.2.0` | `javascript` | 7 | 6 | **85.7%** | 100.0% | 3/4 | 1/1 | 2/2 | 6 | Yes |
+| **QCBOM** | `0.2.0` | `python` | 31 | 23 | **74.2%** | 95.8% | 8/8 | 12/18 | 3/5 | 33 | Yes |
+| **QCBOM** | `0.2.0` | `rust` | 5 | 5 | **100.0%** | 100.0% | 5/5 | 0/0 | 0/0 | 7 | Yes |
 <!-- LEADERBOARD:END -->
 
 ---
@@ -26,38 +26,45 @@ Measures what CBOM scanners find, miss, and wrongly report across multi-module a
 
 | Tool | Maintainer | License | Pinned Version | Discovery Surfaces |
 | :--- | :--- | :--- | :--- | :--- |
-| [QCBOM](https://www.quantacipher.com) | QuantaLabs Private Limited | Proprietary (External Binary) | `0.2.0` | Source, dependencies, config, certificates, keys |
+| [QCBOM](https://www.quantacipher.com) | QuantaLabs Private Limited | Proprietary (External Binary) | `0.2.0` | Multi-language AST, dependencies, config, certificates, keys, binaries |
 | [cdxgen](https://github.com/CycloneDX/cdxgen) | OWASP CycloneDX | Apache-2.0 | `10.11.0` | Dependencies, reachables, crypto libraries |
 | [CBOMkit-theia](https://github.com/PQCA/cbomkit-theia) | PQCA (Linux Foundation) | Apache-2.0 | `1.3.0` | Certificates, keys, secrets, OpenSSL config |
 
 ---
 
-## Indexing & Scoring Conditions
+## Why cbom-index?
 
-Every tool is evaluated under identical rules:
+Real-world CBOM tools often claim high detection rates on small toy scripts while missing:
+- Commented-out code (`/* MD5 is not used */`) that regex scanners falsely flag,
+- Multiple algorithms on the same file or line,
+- Language-specific primitives (`ecdh.X25519` / `mlkem` in Go, `RSA_generate_key_ex` in C, `generateKeyPairSync` in Node/TS, `MlKem768` / `Aes256Gcm` in Rust),
+- Imported constants (`L2`), cross-file wrappers (`L3`), config files (`L4`), and package manifests/certs (`L5`).
 
-1. **Five Discovery Levels (`L1`–`L5`) + Traps:**
-   * **L1 Direct calls:** Standard library and JCA/hashlib/SSL APIs (`MD5`, `SHA-1`, `SHA-256`, `SHA-512`, `DES-ECB`, `RSA-2048`, `EC-P256`, `TLSv1.2/1.3`, `HMAC-SHA256`, `PBKDF2`).
-   * **L2 Aliases & constants:** Imported constants and algorithm registries (including `ML-KEM-768`, `ML-DSA-65`, `SLH-DSA`, `X-Wing`).
-   * **L3 Cross-file wrappers:** Helper facades across modules/packages.
-   * **L4 Config & environment driven:** JSON, `.properties`, and SSH/TLS endpoint configs.
-   * **L5 Dependencies & certificates:** Package manifests (`requirements.txt`, `pom.xml`) and throwaway self-signed test X.509 certificates.
-   * **Traps:** Comments, disabled feature flags, and display-only labels that mention crypto without executing or configuring it.
-2. **Fair Unmatched Handling:**
-   * Triggered **traps** count directly as **False Positives** (`Precision vs Traps`).
-   * Any other unmatched finding goes to `results/<suite>_review_queue.json` for human adjudication rather than automatically penalizing precision.
-3. **Determinism Check:**
-   * Each tool runs twice per suite; `serialNumber`, `timestamp`, and random UUID `bom-ref`s are stripped, and normalized CycloneDX JSON SHA-256 digests must match (`Deterministic: Yes`).
-4. **Two Test Sets & Tamper-Proof Hashing:**
-   * **Public (`suites/public/`):** Code and answers in `keys/public/` for local testing and PR validation.
-   * **Hidden (`suites/hidden/`):** Realistic neutral-named applications (`telemetry_relay`, `com.example.vaultsync`) with zero hints in code; keys live in private `quantalabss/cbom-index-keys` and are committed in `keys/hidden.sha256` (salted SHA-256 tied to `v0.1.0`).
+`cbom-index` evaluates every tool under identical conditions and publishes the exact per-level breakdown, trap false positives, review queue, and determinism result.
 
 ---
 
-## Contributing (PR Templates)
+## Indexing & Scoring Rules
 
-* **Add or update a CBOM tool:** Open a PR using `.github/PULL_REQUEST_TEMPLATE/add_tool.md` adding `adapters/<tool>.py` and a pinned entry in `tools.json`. Public CI runs automatically on `suites/public/`.
-* **Add public test cases:** Open a PR using `.github/PULL_REQUEST_TEMPLATE/add_public_test.md` with runnable unit tests and `keys/public/<lang>.json` entries.
+1. **Five Discovery Levels (`L1`–`L5`) + Negative Traps:**
+   * **L1 Direct calls:** Stdlib, JCA, OpenSSL EVP, RustCrypto, Go `crypto/*`, Node `crypto`, and PQC (`ML-KEM`, `ML-DSA`).
+   * **L2 Aliases & constants:** Imported constants and variable aliases.
+   * **L3 Cross-file wrappers:** Helper facades across modules/packages.
+   * **L4 Config & environment:** JSON, `.properties`, and TLS/SSH configs.
+   * **L5 Dependencies & certificates:** Package manifests (`requirements.txt`, `pom.xml`, `package.json`, `go.mod`, `Cargo.toml`, `CMakeLists.txt`) and throwaway test X.509 certificates.
+   * **Traps:** Comments, disabled flags, and display-only strings that mention crypto without using it. Triggered traps count as False Positives (`Precision vs Traps`).
+2. **Two Suites & Private Keys:**
+   * **Public (`suites/public/`):** Code and answers in `keys/public/` across `python`, `java`, `javascript`, `go`, `c`, and `rust`.
+   * **Hidden (`suites/hidden/`):** Neutral-named applications with zero hints; keys live in private `quantalabss/cbom-index-keys` and are verified against `keys/hidden.sha256`.
+3. **Determinism:**
+   * Each tool runs twice per suite; `serialNumber`, `timestamp`, and random UUIDs are stripped and normalized SHA-256 digests must match.
+
+---
+
+## Contributing (Add a Tool or Test Case)
+
+* **Add or benchmark a CBOM tool:** Open a PR using `.github/PULL_REQUEST_TEMPLATE/add_tool.md` adding `adapters/<tool>.py` and a pinned entry in `tools.json`.
+* **Add public test cases:** Open a PR using `.github/PULL_REQUEST_TEMPLATE/add_public_test.md` with runnable tests and `keys/public/<lang>.json`.
 
 ---
 

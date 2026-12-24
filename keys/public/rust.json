@@ -1,0 +1,73 @@
+{
+  "version": "0.1.0",
+  "suite": "public",
+  "language": "rust",
+  "plants": [
+    {
+      "id": "PUB-RS-001",
+      "file": "src/lib.rs",
+      "line": 9,
+      "asset_type": "algorithm",
+      "algorithm": "AES-256-GCM",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-RS-002",
+      "file": "src/lib.rs",
+      "line": 10,
+      "asset_type": "algorithm",
+      "algorithm": "ChaCha20-Poly1305",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-RS-003",
+      "file": "src/lib.rs",
+      "line": 11,
+      "asset_type": "algorithm",
+      "algorithm": "SHA-256",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-RS-004",
+      "file": "src/lib.rs",
+      "line": 12,
+      "asset_type": "algorithm",
+      "algorithm": "Argon2id",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-RS-005",
+      "file": "src/lib.rs",
+      "line": 13,
+      "asset_type": "algorithm",
+      "algorithm": "ML-KEM-768",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "pqc"
+    },
+    {
+      "id": "PUB-RS-TRAP-001",
+      "file": "src/lib.rs",
+      "line": 7,
+      "asset_type": "algorithm",
+      "algorithm": "MD5",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": true,
+      "category": "trap"
+    }
+  ]
+}

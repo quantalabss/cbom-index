@@ -2,6 +2,350 @@
   "suite": "public",
   "tools": {
     "qcbom": {
+      "c": [
+        {
+          "algorithm": "openssl",
+          "raw_name": "OpenSSL",
+          "asset_type": "algorithm",
+          "file": "src/keygen.c",
+          "line": 1,
+          "evidence": "OpenSSL"
+        },
+        {
+          "algorithm": "openssl",
+          "raw_name": "OpenSSL",
+          "asset_type": "algorithm",
+          "file": "src/keygen.c",
+          "line": 2,
+          "evidence": "OpenSSL"
+        }
+      ],
+      "go": [
+        {
+          "algorithm": "golang.org/x/crypto",
+          "raw_name": "golang.org/x/crypto",
+          "asset_type": "dependency",
+          "file": null,
+          "line": null,
+          "evidence": "golang.org/x/crypto"
+        },
+        {
+          "algorithm": "aes-128-cbc",
+          "raw_name": "AES-128-CBC",
+          "asset_type": "algorithm",
+          "file": "cmd/gateway/main.go",
+          "line": 18,
+          "evidence": "AES-128-CBC"
+        },
+        {
+          "algorithm": "ed25519/chacha20/bcrypt",
+          "raw_name": "Ed25519/ChaCha20/bcrypt",
+          "asset_type": "algorithm",
+          "file": "go.mod",
+          "line": null,
+          "evidence": "Ed25519/ChaCha20/bcrypt"
+        },
+        {
+          "algorithm": "unclassified crypto use (go-crypto)",
+          "raw_name": "unclassified crypto use (go-crypto)",
+          "asset_type": "algorithm",
+          "file": "cmd/gateway/main.go",
+          "line": 15,
+          "evidence": "unclassified crypto use (go-crypto)"
+        },
+        {
+          "algorithm": "unclassified crypto use (go-crypto)",
+          "raw_name": "unclassified crypto use (go-crypto)",
+          "asset_type": "algorithm",
+          "file": "cmd/gateway/main.go",
+          "line": 15,
+          "evidence": "unclassified crypto use (go-crypto)"
+        }
+      ],
+      "java": [
+        {
+          "algorithm": "aes-256-gcm",
+          "raw_name": "AES-256-GCM",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/MainTest.java",
+          "line": 17,
+          "evidence": "AES-256-GCM"
+        },
+        {
+          "algorithm": "aes-256-gcm",
+          "raw_name": "AES-256-GCM",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/shared/CryptoConstants.java",
+          "line": 6,
+          "evidence": "AES-256-GCM"
+        },
+        {
+          "algorithm": "des",
+          "raw_name": "DES",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/shared/CryptoConstants.java",
+          "line": 12,
+          "evidence": "DES"
+        },
+        {
+          "algorithm": "ecdsa",
+          "raw_name": "ECDSA",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/service/SettlementService.java",
+          "line": 52,
+          "evidence": "ECDSA"
+        },
+        {
+          "algorithm": "jwt-rs256/es256",
+          "raw_name": "JWT-RS256/ES256",
+          "asset_type": "algorithm",
+          "file": "pom.xml",
+          "line": null,
+          "evidence": "JWT-RS256/ES256"
+        },
+        {
+          "algorithm": "md5",
+          "raw_name": "MD5",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/MainTest.java",
+          "line": 11,
+          "evidence": "MD5"
+        },
+        {
+          "algorithm": "md5",
+          "raw_name": "MD5",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/service/SettlementService.java",
+          "line": 17,
+          "evidence": "MD5"
+        },
+        {
+          "algorithm": "ml-dsa-65",
+          "raw_name": "ML-DSA-65",
+          "asset_type": "algorithm",
+          "file": "config/cipher-policy.properties",
+          "line": 6,
+          "evidence": "ML-DSA-65"
+        },
+        {
+          "algorithm": "ml-dsa-65",
+          "raw_name": "ML-DSA-65",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/shared/CryptoConstants.java",
+          "line": 10,
+          "evidence": "ML-DSA-65"
+        },
+        {
+          "algorithm": "ml-kem-768",
+          "raw_name": "ML-KEM-768",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/shared/CryptoConstants.java",
+          "line": 9,
+          "evidence": "ML-KEM-768"
+        },
+        {
+          "algorithm": "pbkdf2-hmac-sha256",
+          "raw_name": "PBKDF2-HMAC-SHA256",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/MainTest.java",
+          "line": 19,
+          "evidence": "PBKDF2-HMAC-SHA256"
+        },
+        {
+          "algorithm": "rsa-2048",
+          "raw_name": "RSA",
+          "asset_type": "algorithm",
+          "file": "config/cipher-policy.properties",
+          "line": 4,
+          "evidence": "RSA"
+        },
+        {
+          "algorithm": "rsa/ecdsa/aes/ml-kem",
+          "raw_name": "RSA/ECDSA/AES/ML-KEM",
+          "asset_type": "algorithm",
+          "file": "pom.xml",
+          "line": null,
+          "evidence": "RSA/ECDSA/AES/ML-KEM"
+        },
+        {
+          "algorithm": "sha-1",
+          "raw_name": "SHA-1",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/shared/CryptoConstants.java",
+          "line": 7,
+          "evidence": "SHA-1"
+        },
+        {
+          "algorithm": "sha-2",
+          "raw_name": "SHA-2",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/MainTest.java",
+          "line": 18,
+          "evidence": "SHA-2"
+        },
+        {
+          "algorithm": "sha-256",
+          "raw_name": "SHA-256",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/shared/CryptoConstants.java",
+          "line": 8,
+          "evidence": "SHA-256"
+        },
+        {
+          "algorithm": "sha-512",
+          "raw_name": "SHA-512",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/MainTest.java",
+          "line": 13,
+          "evidence": "SHA-512"
+        },
+        {
+          "algorithm": "sha-512",
+          "raw_name": "SHA-512",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/service/SettlementService.java",
+          "line": 25,
+          "evidence": "SHA-512"
+        },
+        {
+          "algorithm": "sha3-256",
+          "raw_name": "SHA3-256",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/MainTest.java",
+          "line": 14,
+          "evidence": "SHA3-256"
+        },
+        {
+          "algorithm": "sha3-256",
+          "raw_name": "SHA3-256",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/service/SettlementService.java",
+          "line": 29,
+          "evidence": "SHA3-256"
+        },
+        {
+          "algorithm": "x-wing",
+          "raw_name": "X-Wing",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/shared/CryptoConstants.java",
+          "line": 11,
+          "evidence": "X-Wing"
+        },
+        {
+          "algorithm": "gateway-rsa.key (key material)",
+          "raw_name": "gateway-rsa.key (Key Material)",
+          "asset_type": "related-crypto-material",
+          "file": "certs/gateway-rsa.key",
+          "line": 1,
+          "evidence": "gateway-rsa.key (Key Material)"
+        },
+        {
+          "algorithm": "paycore-rsa.local (rsa-2048)",
+          "raw_name": "paycore-rsa.local (RSA-2048)",
+          "asset_type": "certificate",
+          "file": "certs/gateway-rsa.crt",
+          "line": 1,
+          "evidence": "paycore-rsa.local (RSA-2048)"
+        },
+        {
+          "algorithm": "unclassified crypto use (java-jca-bc)",
+          "raw_name": "unclassified crypto use (java-jca-bc)",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/service/SettlementService.java",
+          "line": 21,
+          "evidence": "unclassified crypto use (java-jca-bc)"
+        },
+        {
+          "algorithm": "unclassified crypto use (java-jca-bc)",
+          "raw_name": "unclassified crypto use (java-jca-bc)",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/shared/CipherFacade.java",
+          "line": 18,
+          "evidence": "unclassified crypto use (java-jca-bc)"
+        },
+        {
+          "algorithm": "unclassified crypto use (java-jca-bc)",
+          "raw_name": "unclassified crypto use (java-jca-bc)",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/shared/CipherFacade.java",
+          "line": 19,
+          "evidence": "unclassified crypto use (java-jca-bc)"
+        },
+        {
+          "algorithm": "unclassified crypto use (java-jca-bc)",
+          "raw_name": "unclassified crypto use (java-jca-bc)",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/shared/CipherFacade.java",
+          "line": 24,
+          "evidence": "unclassified crypto use (java-jca-bc)"
+        },
+        {
+          "algorithm": "unclassified crypto use (java-jca-bc)",
+          "raw_name": "unclassified crypto use (java-jca-bc)",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/shared/CipherFacade.java",
+          "line": 25,
+          "evidence": "unclassified crypto use (java-jca-bc)"
+        },
+        {
+          "algorithm": "unclassified crypto use (java-jca-bc)",
+          "raw_name": "unclassified crypto use (java-jca-bc)",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/shared/CipherFacade.java",
+          "line": 34,
+          "evidence": "unclassified crypto use (java-jca-bc)"
+        }
+      ],
+      "javascript": [
+        {
+          "algorithm": "jwt-rs256/hs256",
+          "raw_name": "JWT-RS256/HS256",
+          "asset_type": "algorithm",
+          "file": "package.json",
+          "line": null,
+          "evidence": "JWT-RS256/HS256"
+        },
+        {
+          "algorithm": "md5",
+          "raw_name": "MD5",
+          "asset_type": "algorithm",
+          "file": "src/session_service.ts",
+          "line": 5,
+          "evidence": "MD5"
+        },
+        {
+          "algorithm": "rs256 (rsa-sha256)",
+          "raw_name": "RS256 (RSA-SHA256)",
+          "asset_type": "algorithm",
+          "file": "src/session_service.ts",
+          "line": 11,
+          "evidence": "RS256 (RSA-SHA256)"
+        },
+        {
+          "algorithm": "bcrypt",
+          "raw_name": "bcrypt",
+          "asset_type": "algorithm",
+          "file": "package.json",
+          "line": null,
+          "evidence": "bcrypt"
+        },
+        {
+          "algorithm": "unclassified crypto use (node-crypto)",
+          "raw_name": "unclassified crypto use (node-crypto)",
+          "asset_type": "algorithm",
+          "file": "src/session_service.ts",
+          "line": 9,
+          "evidence": "unclassified crypto use (node-crypto)"
+        },
+        {
+          "algorithm": "unclassified crypto use (node-crypto)",
+          "raw_name": "unclassified crypto use (node-crypto)",
+          "asset_type": "algorithm",
+          "file": "src/session_service.ts",
+          "line": 9,
+          "evidence": "unclassified crypto use (node-crypto)"
+        }
+      ],
       "python": [
         {
           "algorithm": "aes-256-gcm",
@@ -268,238 +612,62 @@
           "evidence": "unclassified crypto use (python-crypto)"
         }
       ],
-      "java": [
+      "rust": [
         {
           "algorithm": "aes-256-gcm",
-          "raw_name": "AES-256-GCM",
-          "asset_type": "algorithm",
-          "file": "src/com/example/paycore/MainTest.java",
-          "line": 17,
-          "evidence": "AES-256-GCM"
-        },
-        {
-          "algorithm": "aes-256-gcm",
-          "raw_name": "AES-256-GCM",
-          "asset_type": "algorithm",
-          "file": "src/com/example/paycore/shared/CryptoConstants.java",
-          "line": 6,
-          "evidence": "AES-256-GCM"
-        },
-        {
-          "algorithm": "des",
-          "raw_name": "DES",
-          "asset_type": "algorithm",
-          "file": "src/com/example/paycore/shared/CryptoConstants.java",
-          "line": 12,
-          "evidence": "DES"
-        },
-        {
-          "algorithm": "ecdsa",
-          "raw_name": "ECDSA",
-          "asset_type": "algorithm",
-          "file": "src/com/example/paycore/service/SettlementService.java",
-          "line": 52,
-          "evidence": "ECDSA"
-        },
-        {
-          "algorithm": "jwt-rs256/es256",
-          "raw_name": "JWT-RS256/ES256",
-          "asset_type": "algorithm",
-          "file": "pom.xml",
+          "raw_name": "aes-gcm",
+          "asset_type": "dependency",
+          "file": null,
           "line": null,
-          "evidence": "JWT-RS256/ES256"
+          "evidence": "aes-gcm"
         },
         {
-          "algorithm": "md5",
-          "raw_name": "MD5",
-          "asset_type": "algorithm",
-          "file": "src/com/example/paycore/MainTest.java",
-          "line": 11,
-          "evidence": "MD5"
-        },
-        {
-          "algorithm": "md5",
-          "raw_name": "MD5",
-          "asset_type": "algorithm",
-          "file": "src/com/example/paycore/service/SettlementService.java",
-          "line": 17,
-          "evidence": "MD5"
-        },
-        {
-          "algorithm": "ml-dsa-65",
-          "raw_name": "ML-DSA-65",
-          "asset_type": "algorithm",
-          "file": "config/cipher-policy.properties",
-          "line": 6,
-          "evidence": "ML-DSA-65"
-        },
-        {
-          "algorithm": "ml-dsa-65",
-          "raw_name": "ML-DSA-65",
-          "asset_type": "algorithm",
-          "file": "src/com/example/paycore/shared/CryptoConstants.java",
-          "line": 10,
-          "evidence": "ML-DSA-65"
-        },
-        {
-          "algorithm": "ml-kem-768",
-          "raw_name": "ML-KEM-768",
-          "asset_type": "algorithm",
-          "file": "src/com/example/paycore/shared/CryptoConstants.java",
-          "line": 9,
-          "evidence": "ML-KEM-768"
-        },
-        {
-          "algorithm": "pbkdf2-hmac-sha256",
-          "raw_name": "PBKDF2-HMAC-SHA256",
-          "asset_type": "algorithm",
-          "file": "src/com/example/paycore/MainTest.java",
-          "line": 19,
-          "evidence": "PBKDF2-HMAC-SHA256"
-        },
-        {
-          "algorithm": "rsa-2048",
-          "raw_name": "RSA",
-          "asset_type": "algorithm",
-          "file": "config/cipher-policy.properties",
-          "line": 4,
-          "evidence": "RSA"
-        },
-        {
-          "algorithm": "rsa/ecdsa/aes/ml-kem",
-          "raw_name": "RSA/ECDSA/AES/ML-KEM",
-          "asset_type": "algorithm",
-          "file": "pom.xml",
+          "algorithm": "argon2",
+          "raw_name": "argon2",
+          "asset_type": "dependency",
+          "file": null,
           "line": null,
-          "evidence": "RSA/ECDSA/AES/ML-KEM"
+          "evidence": "argon2"
         },
         {
-          "algorithm": "sha-1",
-          "raw_name": "SHA-1",
+          "algorithm": "chacha20poly1305",
+          "raw_name": "chacha20poly1305",
+          "asset_type": "dependency",
+          "file": null,
+          "line": null,
+          "evidence": "chacha20poly1305"
+        },
+        {
+          "algorithm": "ml-kem",
+          "raw_name": "ml-kem",
+          "asset_type": "dependency",
+          "file": null,
+          "line": null,
+          "evidence": "ml-kem"
+        },
+        {
+          "algorithm": "sha2",
+          "raw_name": "sha2",
+          "asset_type": "dependency",
+          "file": null,
+          "line": null,
+          "evidence": "sha2"
+        },
+        {
+          "algorithm": "ml-kem",
+          "raw_name": "ML-KEM",
           "asset_type": "algorithm",
-          "file": "src/com/example/paycore/shared/CryptoConstants.java",
-          "line": 7,
-          "evidence": "SHA-1"
+          "file": "Cargo.toml",
+          "line": null,
+          "evidence": "ML-KEM"
         },
         {
-          "algorithm": "sha-2",
-          "raw_name": "SHA-2",
+          "algorithm": "sha-256/sha-512",
+          "raw_name": "SHA-256/SHA-512",
           "asset_type": "algorithm",
-          "file": "src/com/example/paycore/MainTest.java",
-          "line": 18,
-          "evidence": "SHA-2"
-        },
-        {
-          "algorithm": "sha-256",
-          "raw_name": "SHA-256",
-          "asset_type": "algorithm",
-          "file": "src/com/example/paycore/shared/CryptoConstants.java",
-          "line": 8,
-          "evidence": "SHA-256"
-        },
-        {
-          "algorithm": "sha-512",
-          "raw_name": "SHA-512",
-          "asset_type": "algorithm",
-          "file": "src/com/example/paycore/MainTest.java",
-          "line": 13,
-          "evidence": "SHA-512"
-        },
-        {
-          "algorithm": "sha-512",
-          "raw_name": "SHA-512",
-          "asset_type": "algorithm",
-          "file": "src/com/example/paycore/service/SettlementService.java",
-          "line": 25,
-          "evidence": "SHA-512"
-        },
-        {
-          "algorithm": "sha3-256",
-          "raw_name": "SHA3-256",
-          "asset_type": "algorithm",
-          "file": "src/com/example/paycore/MainTest.java",
-          "line": 14,
-          "evidence": "SHA3-256"
-        },
-        {
-          "algorithm": "sha3-256",
-          "raw_name": "SHA3-256",
-          "asset_type": "algorithm",
-          "file": "src/com/example/paycore/service/SettlementService.java",
-          "line": 29,
-          "evidence": "SHA3-256"
-        },
-        {
-          "algorithm": "x-wing",
-          "raw_name": "X-Wing",
-          "asset_type": "algorithm",
-          "file": "src/com/example/paycore/shared/CryptoConstants.java",
-          "line": 11,
-          "evidence": "X-Wing"
-        },
-        {
-          "algorithm": "gateway-rsa.key (key material)",
-          "raw_name": "gateway-rsa.key (Key Material)",
-          "asset_type": "related-crypto-material",
-          "file": "certs/gateway-rsa.key",
-          "line": 1,
-          "evidence": "gateway-rsa.key (Key Material)"
-        },
-        {
-          "algorithm": "paycore-rsa.local (rsa-2048)",
-          "raw_name": "paycore-rsa.local (RSA-2048)",
-          "asset_type": "certificate",
-          "file": "certs/gateway-rsa.crt",
-          "line": 1,
-          "evidence": "paycore-rsa.local (RSA-2048)"
-        },
-        {
-          "algorithm": "unclassified crypto use (java-jca-bc)",
-          "raw_name": "unclassified crypto use (java-jca-bc)",
-          "asset_type": "algorithm",
-          "file": "src/com/example/paycore/service/SettlementService.java",
-          "line": 21,
-          "evidence": "unclassified crypto use (java-jca-bc)"
-        },
-        {
-          "algorithm": "unclassified crypto use (java-jca-bc)",
-          "raw_name": "unclassified crypto use (java-jca-bc)",
-          "asset_type": "algorithm",
-          "file": "src/com/example/paycore/shared/CipherFacade.java",
-          "line": 18,
-          "evidence": "unclassified crypto use (java-jca-bc)"
-        },
-        {
-          "algorithm": "unclassified crypto use (java-jca-bc)",
-          "raw_name": "unclassified crypto use (java-jca-bc)",
-          "asset_type": "algorithm",
-          "file": "src/com/example/paycore/shared/CipherFacade.java",
-          "line": 19,
-          "evidence": "unclassified crypto use (java-jca-bc)"
-        },
-        {
-          "algorithm": "unclassified crypto use (java-jca-bc)",
-          "raw_name": "unclassified crypto use (java-jca-bc)",
-          "asset_type": "algorithm",
-          "file": "src/com/example/paycore/shared/CipherFacade.java",
-          "line": 24,
-          "evidence": "unclassified crypto use (java-jca-bc)"
-        },
-        {
-          "algorithm": "unclassified crypto use (java-jca-bc)",
-          "raw_name": "unclassified crypto use (java-jca-bc)",
-          "asset_type": "algorithm",
-          "file": "src/com/example/paycore/shared/CipherFacade.java",
-          "line": 25,
-          "evidence": "unclassified crypto use (java-jca-bc)"
-        },
-        {
-          "algorithm": "unclassified crypto use (java-jca-bc)",
-          "raw_name": "unclassified crypto use (java-jca-bc)",
-          "asset_type": "algorithm",
-          "file": "src/com/example/paycore/shared/CipherFacade.java",
-          "line": 34,
-          "evidence": "unclassified crypto use (java-jca-bc)"
+          "file": "Cargo.toml",
+          "line": null,
+          "evidence": "SHA-256/SHA-512"
         }
       ]
     }

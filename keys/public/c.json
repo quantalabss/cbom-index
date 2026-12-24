@@ -1,0 +1,73 @@
+{
+  "version": "0.1.0",
+  "suite": "public",
+  "language": "c",
+  "plants": [
+    {
+      "id": "PUB-C-001",
+      "file": "src/keygen.c",
+      "line": 6,
+      "asset_type": "algorithm",
+      "algorithm": "RSA",
+      "parameters": { "key_bits": 2048 },
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "quantum-vulnerable"
+    },
+    {
+      "id": "PUB-C-002",
+      "file": "src/keygen.c",
+      "line": 7,
+      "asset_type": "algorithm",
+      "algorithm": "AES-256-GCM",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-C-003",
+      "file": "src/keygen.c",
+      "line": 8,
+      "asset_type": "algorithm",
+      "algorithm": "3DES",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "weak"
+    },
+    {
+      "id": "PUB-C-004",
+      "file": "src/keygen.c",
+      "line": 9,
+      "asset_type": "algorithm",
+      "algorithm": "SHA-256",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-C-005",
+      "file": "CMakeLists.txt",
+      "line": 3,
+      "asset_type": "dependency",
+      "algorithm": "OpenSSL",
+      "parameters": {},
+      "level": "L5_dep_artifact",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-C-TRAP-001",
+      "file": "src/keygen.c",
+      "line": 4,
+      "asset_type": "algorithm",
+      "algorithm": "RC4",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": true,
+      "category": "trap"
+    }
+  ]
+}

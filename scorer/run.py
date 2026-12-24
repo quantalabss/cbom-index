@@ -34,7 +34,10 @@ def main() -> None:
     if args.tool in ("cbomkit-theia", "all"):
         adapters.append(CbomkitTheiaAdapter())
 
-    languages = ["python", "java"]
+    languages = sorted(
+        p.stem for p in keys_base.glob("*.json")
+        if (ROOT / "suites" / args.suite / p.stem).is_dir()
+    )
     results: dict = {"suite": args.suite, "tools": {}}
     review_queues: dict = {"suite": args.suite, "tools": {}}
 

@@ -1,0 +1,73 @@
+{
+  "version": "0.1.0",
+  "suite": "public",
+  "language": "go",
+  "plants": [
+    {
+      "id": "PUB-GO-001",
+      "file": "cmd/gateway/main.go",
+      "line": 15,
+      "asset_type": "algorithm",
+      "algorithm": "X25519",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "quantum-vulnerable"
+    },
+    {
+      "id": "PUB-GO-002",
+      "file": "cmd/gateway/main.go",
+      "line": 16,
+      "asset_type": "algorithm",
+      "algorithm": "Ed25519",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "quantum-vulnerable"
+    },
+    {
+      "id": "PUB-GO-003",
+      "file": "cmd/gateway/main.go",
+      "line": 17,
+      "asset_type": "algorithm",
+      "algorithm": "ML-KEM-768",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "pqc"
+    },
+    {
+      "id": "PUB-GO-004",
+      "file": "cmd/gateway/main.go",
+      "line": 19,
+      "asset_type": "algorithm",
+      "algorithm": "AES-256-GCM",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-GO-005",
+      "file": "cmd/gateway/main.go",
+      "line": 20,
+      "asset_type": "algorithm",
+      "algorithm": "SHA-256",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": false,
+      "category": "classical"
+    },
+    {
+      "id": "PUB-GO-TRAP-001",
+      "file": "cmd/gateway/main.go",
+      "line": 14,
+      "asset_type": "algorithm",
+      "algorithm": "DES",
+      "parameters": {},
+      "level": "L1_direct",
+      "is_trap": true,
+      "category": "trap"
+    }
+  ]
+}
