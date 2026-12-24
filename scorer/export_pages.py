@@ -61,22 +61,53 @@ def main() -> None:
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(out, indent=2) + "\n", encoding="utf-8")
 
-    # Sync README.md leaderboard table
+    # Sync README.md leaderboard table (one aggregated row per tool across all languages)
     readme_path = ROOT / "README.md"
     if readme_path.exists():
+        by_tool: dict[str, dict] = {}
+        for r in rows:
+            tid = r["tool_id"]
+            if tid not in by_tool:
+                by_tool[tid] = {
+                    "tool_name": r["tool_name"],
+                    "version": r["version"],
+                    "langs": [],
+                    "plants": 0,
+                    "tp": 0,
+                    "fp_traps": 0,
+                    "unmatched_review": 0,
+                    "deterministic": True,
+                    "by_level": {},
+                }
+            g = by_tool[tid]
+            g["langs"].append(r["language"])
+            g["plants"] += r["plants"]
+            g["tp"] += r["tp"]
+            if r["precision_vs_traps"] < 1 and r["tp"] > 0:
+                g["fp_traps"] += round(r["tp"] / r["precision_vs_traps"] - r["tp"])
+            g["unmatched_review"] += r["unmatched_review"]
+            g["deterministic"] = g["deterministic"] and r["deterministic"]
+            for lv, lv_obj in r["by_level"].items():
+                cur = g["by_level"].setdefault(lv, {"total": 0, "matched": 0})
+                cur["total"] += lv_obj.get("total", 0)
+                cur["matched"] += lv_obj.get("matched", 0)
+
         md_lines = [
-            "| Tool | Version | Language | Plants | TP | Recall | Precision (vs Traps) | L1 Direct | L2–L4 | L5 Deps/Certs | Review Queue | Deterministic |",
+            "| Tool | Version | Languages | Plants | TP | Recall | Precision (vs Traps) | L1 Direct | L2–L4 | L5 Deps/Certs | Review Queue | Deterministic |",
             "| :--- | :--- | :--- | ---: | ---: | ---: | ---: | :---: | :---: | :---: | ---: | :---: |",
         ]
-        for r in rows:
-            l1 = _sum_level(r["by_level"], ["L1_direct"])
-            l24 = _sum_level(r["by_level"], ["L2_alias", "L3_wrapper", "L4_config"])
-            l5 = _sum_level(r["by_level"], ["L5_dep_artifact"])
-            det_str = "Yes" if r["deterministic"] else "No"
+        for g in by_tool.values():
+            l1 = _sum_level(g["by_level"], ["L1_direct"])
+            l24 = _sum_level(g["by_level"], ["L2_alias", "L3_wrapper", "L4_config"])
+            l5 = _sum_level(g["by_level"], ["L5_dep_artifact"])
+            det_str = "Yes" if g["deterministic"] else "No"
+            recall = (g["tp"] / g["plants"]) if g["plants"] else 0.0
+            prec = (g["tp"] / (g["tp"] + g["fp_traps"])) if (g["tp"] + g["fp_traps"]) else 1.0
+            langs_str = ", ".join(g["langs"])
             md_lines.append(
-                f"| **{r['tool_name']}** | `{r['version']}` | `{r['language']}` | {r['plants']} | {r['tp']} | "
-                f"**{r['recall']*100:.1f}%** | {r['precision_vs_traps']*100:.1f}% | {l1} | {l24} | {l5} | "
-                f"{r['unmatched_review']} | {det_str} |"
+                f"| **{g['tool_name']}** | `{g['version']}` | `{langs_str}` | {g['plants']} | {g['tp']} | "
+                f"**{recall*100:.1f}%** | {prec*100:.1f}% | {l1} | {l24} | {l5} | "
+                f"{g['unmatched_review']} | {det_str} |"
             )
         block = "<!-- LEADERBOARD:START -->\n" + "\n".join(md_lines) + "\n<!-- LEADERBOARD:END -->"
         readme_text = readme_path.read_text(encoding="utf-8")

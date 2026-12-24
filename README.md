@@ -10,14 +10,9 @@ Measures what CBOM scanners actually find, miss, and falsely flag across multi-l
 ## CBOM Index Leaderboard (`v0.1.0` — Public Suite)
 
 <!-- LEADERBOARD:START -->
-| Tool | Version | Language | Plants | TP | Recall | Precision (vs Traps) | L1 Direct | L2–L4 | L5 Deps/Certs | Review Queue | Deterministic |
+| Tool | Version | Languages | Plants | TP | Recall | Precision (vs Traps) | L1 Direct | L2–L4 | L5 Deps/Certs | Review Queue | Deterministic |
 | :--- | :--- | :--- | ---: | ---: | ---: | ---: | :---: | :---: | :---: | ---: | :---: |
-| **QCBOM** | `0.2.0` | `c` | 5 | 5 | **100.0%** | 100.0% | 4/4 | 0/0 | 1/1 | 2 | Yes |
-| **QCBOM** | `0.2.0` | `go` | 5 | 4 | **80.0%** | 100.0% | 4/5 | 0/0 | 0/0 | 5 | Yes |
-| **QCBOM** | `0.2.0` | `java` | 28 | 24 | **85.7%** | 96.0% | 9/10 | 13/15 | 2/3 | 29 | Yes |
-| **QCBOM** | `0.2.0` | `javascript` | 7 | 6 | **85.7%** | 100.0% | 3/4 | 1/1 | 2/2 | 6 | Yes |
-| **QCBOM** | `0.2.0` | `python` | 31 | 23 | **74.2%** | 95.8% | 8/8 | 12/18 | 3/5 | 33 | Yes |
-| **QCBOM** | `0.2.0` | `rust` | 5 | 5 | **100.0%** | 100.0% | 5/5 | 0/0 | 0/0 | 7 | Yes |
+| **QCBOM** | `0.2.0` | `c, go, java, javascript, python, rust` | 81 | 67 | **82.7%** | 97.1% | 33/36 | 26/34 | 8/11 | 82 | Yes |
 <!-- LEADERBOARD:END -->
 
 ---

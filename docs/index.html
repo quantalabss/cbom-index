@@ -237,9 +237,50 @@
         return tot ? `${hit}/${tot}` : "0/0";
       };
 
+      const aggregateAll = (list) => {
+        const byTool = new Map();
+        for (const r of list) {
+          if (!byTool.has(r.tool_id)) {
+            byTool.set(r.tool_id, {
+              tool_id: r.tool_id,
+              tool_name: r.tool_name,
+              version: r.version,
+              langs: [],
+              plants: 0,
+              tp: 0,
+              fp_traps: 0,
+              unmatched_review: 0,
+              deterministic: true,
+              by_level: {},
+            });
+          }
+          const g = byTool.get(r.tool_id);
+          g.langs.push(r.language);
+          g.plants += r.plants;
+          g.tp += r.tp;
+          const trapsHit = r.precision_vs_traps < 1 && r.tp > 0 ? Math.round(r.tp / r.precision_vs_traps - r.tp) : 0;
+          g.fp_traps += trapsHit;
+          g.unmatched_review += r.unmatched_review;
+          g.deterministic = g.deterministic && r.deterministic;
+          for (const [lv, lvObj] of Object.entries(r.by_level || {})) {
+            if (!g.by_level[lv]) g.by_level[lv] = { total: 0, matched: 0 };
+            g.by_level[lv].total += lvObj.total || 0;
+            g.by_level[lv].matched += lvObj.matched || 0;
+          }
+        }
+        return [...byTool.values()].map((g) => ({
+          ...g,
+          language: `${g.langs.length} langs (${g.langs.join(", ")})`,
+          recall: g.plants ? g.tp / g.plants : 0,
+          precision_vs_traps: (g.tp + g.fp_traps) ? g.tp / (g.tp + g.fp_traps) : 1,
+        }));
+      };
+
       const renderRows = (langFilter) => {
         const tbody = document.getElementById("lb-body");
-        const rows = data.leaderboard.filter((r) => langFilter === "all" || r.language === langFilter);
+        const rows = langFilter === "all"
+          ? aggregateAll(data.leaderboard)
+          : data.leaderboard.filter((r) => r.language === langFilter);
         if (!rows.length) {
           tbody.innerHTML = '<tr><td colspan="11">No benchmark results recorded for this language yet.</td></tr>';
           return;
