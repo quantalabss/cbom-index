@@ -53,7 +53,8 @@ def _extract_rows(tools_reg: dict, res_data: dict) -> list[dict]:
 def main() -> None:
     tools_reg = json.loads((ROOT / "tools.json").read_text(encoding="utf-8"))
     pub_res = json.loads((ROOT / "results" / "public_results.json").read_text(encoding="utf-8"))
-    hidden_path = ROOT / "results" / "hidden_results.json"
+    blind_path = ROOT / "results" / "blind_results.json"
+    hidden_path = blind_path if blind_path.exists() else (ROOT / "results" / "hidden_results.json")
     hidden_res = json.loads(hidden_path.read_text(encoding="utf-8")) if hidden_path.exists() else {"tools": {}}
 
     rows = _extract_rows(tools_reg, pub_res)

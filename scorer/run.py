@@ -19,8 +19,9 @@ ROOT = Path(__file__).resolve().parents[1]
 def main() -> None:
     parser = argparse.ArgumentParser(description="Run cbom-index benchmark")
     parser.add_argument("--tool", choices=["qcbom", "cdxgen", "cbomkit-theia", "quantumshield", "all"], default="all")
-    parser.add_argument("--suite", choices=["public", "hidden"], default="public")
-    parser.add_argument("--keys-dir", type=Path, default=None, help="Override keys directory (required for hidden suite)")
+    parser.add_argument("--suite", choices=["public", "hidden", "blind"], default="public")
+    parser.add_argument("--suites-dir", type=Path, default=None, help="Override suites directory (e.g. private blind suite)")
+    parser.add_argument("--keys-dir", type=Path, default=None, help="Override keys directory (required for hidden/blind suite)")
     args = parser.parse_args()
 
     keys_base = args.keys_dir or (ROOT / "keys" / args.suite)
@@ -37,9 +38,10 @@ def main() -> None:
     if args.tool in ("quantumshield", "all"):
         adapters.append(QuantumShieldAdapter())
 
+    suites_base = args.suites_dir or (ROOT / "suites" / args.suite)
     languages = sorted(
         p.stem for p in keys_base.glob("*.json")
-        if (ROOT / "suites" / args.suite / p.stem).is_dir()
+        if (suites_base / p.stem).is_dir()
     )
     results_path = ROOT / "results" / f"{args.suite}_results.json"
     reviews_path = ROOT / "results" / f"{args.suite}_review_queue.json"
@@ -56,7 +58,7 @@ def main() -> None:
             tool_out: dict = {"version": adapter.pinned_version, "languages": {}}
             tool_reviews: dict = {}
             for lang in languages:
-                target_dir = ROOT / "suites" / args.suite / lang
+                target_dir = suites_base / lang
                 key_data = json.loads((keys_base / f"{lang}.json").read_text(encoding="utf-8"))
                 det = check_determinism(adapter, target_dir, tmp_dir, lang)
                 if det.get("cbom_path"):

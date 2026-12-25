@@ -1048,34 +1048,24 @@
       "license": "Proprietary (External Binary)",
       "version": "0.2.0",
       "language": "c",
-      "plants": 5,
-      "tp": 5,
+      "plants": 3,
+      "tp": 3,
       "recall": 1.0,
       "precision_vs_traps": 1.0,
-      "precision_conservative": 0.7143,
-      "unmatched_review": 2,
+      "precision_conservative": 0.4286,
+      "unmatched_review": 4,
       "deterministic": true,
       "by_level": {
         "L1_direct": {
-          "total": 4,
-          "matched": 4,
-          "recall": 1.0
-        },
-        "L5_dep_artifact": {
-          "total": 1,
-          "matched": 1,
+          "total": 3,
+          "matched": 3,
           "recall": 1.0
         }
       },
       "by_asset_type": {
         "algorithm": {
-          "total": 4,
-          "matched": 4,
-          "recall": 1.0
-        },
-        "dependency": {
-          "total": 1,
-          "matched": 1,
+          "total": 3,
+          "matched": 3,
           "recall": 1.0
         }
       }
@@ -1087,25 +1077,35 @@
       "license": "Proprietary (External Binary)",
       "version": "0.2.0",
       "language": "go",
-      "plants": 5,
-      "tp": 5,
-      "recall": 1.0,
+      "plants": 4,
+      "tp": 2,
+      "recall": 0.5,
       "precision_vs_traps": 1.0,
-      "precision_conservative": 0.7143,
-      "unmatched_review": 2,
+      "precision_conservative": 0.3333,
+      "unmatched_review": 4,
       "deterministic": true,
       "by_level": {
         "L1_direct": {
-          "total": 5,
-          "matched": 5,
-          "recall": 1.0
+          "total": 3,
+          "matched": 2,
+          "recall": 0.6667
+        },
+        "L5_dep_artifact": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
         }
       },
       "by_asset_type": {
         "algorithm": {
-          "total": 5,
-          "matched": 5,
-          "recall": 1.0
+          "total": 3,
+          "matched": 2,
+          "recall": 0.6667
+        },
+        "library": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
         }
       }
     },
@@ -1116,75 +1116,11 @@
       "license": "Proprietary (External Binary)",
       "version": "0.2.0",
       "language": "java",
-      "plants": 28,
-      "tp": 24,
-      "recall": 0.8571,
-      "precision_vs_traps": 0.96,
-      "precision_conservative": 0.4444,
-      "unmatched_review": 29,
-      "deterministic": true,
-      "by_level": {
-        "L1_direct": {
-          "total": 10,
-          "matched": 9,
-          "recall": 0.9
-        },
-        "L2_alias": {
-          "total": 6,
-          "matched": 6,
-          "recall": 1.0
-        },
-        "L3_wrapper": {
-          "total": 3,
-          "matched": 3,
-          "recall": 1.0
-        },
-        "L4_config": {
-          "total": 6,
-          "matched": 4,
-          "recall": 0.6667
-        },
-        "L5_dep_artifact": {
-          "total": 3,
-          "matched": 2,
-          "recall": 0.6667
-        }
-      },
-      "by_asset_type": {
-        "algorithm": {
-          "total": 22,
-          "matched": 19,
-          "recall": 0.8636
-        },
-        "certificate": {
-          "total": 1,
-          "matched": 0,
-          "recall": 0.0
-        },
-        "dependency": {
-          "total": 2,
-          "matched": 2,
-          "recall": 1.0
-        },
-        "protocol": {
-          "total": 3,
-          "matched": 3,
-          "recall": 1.0
-        }
-      }
-    },
-    {
-      "tool_id": "qcbom",
-      "tool_name": "QCBOM",
-      "maintainer": "QuantaLabs Private Limited",
-      "license": "Proprietary (External Binary)",
-      "version": "0.2.0",
-      "language": "javascript",
-      "plants": 7,
-      "tp": 7,
-      "recall": 1.0,
-      "precision_vs_traps": 1.0,
-      "precision_conservative": 0.6364,
+      "plants": 8,
+      "tp": 6,
+      "recall": 0.75,
+      "precision_vs_traps": 0.8571,
+      "precision_conservative": 0.5455,
       "unmatched_review": 4,
       "deterministic": true,
       "by_level": {
@@ -1198,21 +1134,90 @@
           "matched": 1,
           "recall": 1.0
         },
-        "L5_dep_artifact": {
-          "total": 2,
-          "matched": 2,
+        "L3_wrapper": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L4_config": {
+          "total": 1,
+          "matched": 1,
           "recall": 1.0
+        },
+        "L5_dep_artifact": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
         }
       },
       "by_asset_type": {
         "algorithm": {
-          "total": 5,
+          "total": 6,
           "matched": 5,
+          "recall": 0.8333
+        },
+        "library": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "protocol": {
+          "total": 1,
+          "matched": 1,
+          "recall": 1.0
+        }
+      }
+    },
+    {
+      "tool_id": "qcbom",
+      "tool_name": "QCBOM",
+      "maintainer": "QuantaLabs Private Limited",
+      "license": "Proprietary (External Binary)",
+      "version": "0.2.0",
+      "language": "javascript",
+      "plants": 6,
+      "tp": 4,
+      "recall": 0.6667,
+      "precision_vs_traps": 0.8,
+      "precision_conservative": 0.3333,
+      "unmatched_review": 7,
+      "deterministic": true,
+      "by_level": {
+        "L1_direct": {
+          "total": 3,
+          "matched": 3,
           "recall": 1.0
         },
-        "dependency": {
-          "total": 2,
-          "matched": 2,
+        "L2_alias": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L4_config": {
+          "total": 1,
+          "matched": 1,
+          "recall": 1.0
+        },
+        "L5_dep_artifact": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        }
+      },
+      "by_asset_type": {
+        "algorithm": {
+          "total": 4,
+          "matched": 3,
+          "recall": 0.75
+        },
+        "library": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "protocol": {
+          "total": 1,
+          "matched": 1,
           "recall": 1.0
         }
       }
@@ -1224,60 +1229,55 @@
       "license": "Proprietary (External Binary)",
       "version": "0.2.0",
       "language": "python",
-      "plants": 31,
-      "tp": 23,
-      "recall": 0.7419,
-      "precision_vs_traps": 0.9583,
-      "precision_conservative": 0.4035,
-      "unmatched_review": 33,
+      "plants": 11,
+      "tp": 5,
+      "recall": 0.4545,
+      "precision_vs_traps": 0.8333,
+      "precision_conservative": 0.2273,
+      "unmatched_review": 16,
       "deterministic": true,
       "by_level": {
         "L1_direct": {
-          "total": 8,
-          "matched": 8,
-          "recall": 1.0
-        },
-        "L2_alias": {
-          "total": 7,
-          "matched": 7,
-          "recall": 1.0
-        },
-        "L3_wrapper": {
-          "total": 3,
-          "matched": 2,
-          "recall": 0.6667
-        },
-        "L4_config": {
-          "total": 8,
-          "matched": 3,
-          "recall": 0.375
-        },
-        "L5_dep_artifact": {
           "total": 5,
           "matched": 3,
           "recall": 0.6
+        },
+        "L2_alias": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L4_config": {
+          "total": 2,
+          "matched": 2,
+          "recall": 1.0
+        },
+        "L5_dep_artifact": {
+          "total": 3,
+          "matched": 0,
+          "recall": 0.0
         }
       },
       "by_asset_type": {
         "algorithm": {
-          "total": 21,
-          "matched": 16,
-          "recall": 0.7619
+          "total": 7,
+          "matched": 4,
+          "recall": 0.5714
         },
         "certificate": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "library": {
           "total": 2,
           "matched": 0,
           "recall": 0.0
         },
-        "dependency": {
-          "total": 3,
-          "matched": 3,
-          "recall": 1.0
-        },
         "protocol": {
-          "total": 5,
-          "matched": 4,
-          "recall": 0.8
+          "total": 1,
+          "matched": 1,
+          "recall": 1.0
         }
       }
     },
@@ -1288,25 +1288,314 @@
       "license": "Proprietary (External Binary)",
       "version": "0.2.0",
       "language": "rust",
-      "plants": 5,
-      "tp": 5,
-      "recall": 1.0,
+      "plants": 4,
+      "tp": 2,
+      "recall": 0.5,
       "precision_vs_traps": 1.0,
-      "precision_conservative": 0.4167,
-      "unmatched_review": 7,
+      "precision_conservative": 0.25,
+      "unmatched_review": 6,
       "deterministic": true,
       "by_level": {
         "L1_direct": {
-          "total": 5,
-          "matched": 5,
-          "recall": 1.0
+          "total": 3,
+          "matched": 2,
+          "recall": 0.6667
+        },
+        "L5_dep_artifact": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
         }
       },
       "by_asset_type": {
         "algorithm": {
+          "total": 3,
+          "matched": 2,
+          "recall": 0.6667
+        },
+        "library": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        }
+      }
+    },
+    {
+      "tool_id": "cdxgen",
+      "tool_name": "OWASP CycloneDX cdxgen",
+      "maintainer": "OWASP CycloneDX",
+      "license": "Apache-2.0",
+      "version": "10.11.0",
+      "language": "c",
+      "plants": 3,
+      "tp": 0,
+      "recall": 0.0,
+      "precision_vs_traps": 0.0,
+      "precision_conservative": 0.0,
+      "unmatched_review": 0,
+      "deterministic": true,
+      "by_level": {
+        "L1_direct": {
+          "total": 3,
+          "matched": 0,
+          "recall": 0.0
+        }
+      },
+      "by_asset_type": {
+        "algorithm": {
+          "total": 3,
+          "matched": 0,
+          "recall": 0.0
+        }
+      }
+    },
+    {
+      "tool_id": "cdxgen",
+      "tool_name": "OWASP CycloneDX cdxgen",
+      "maintainer": "OWASP CycloneDX",
+      "license": "Apache-2.0",
+      "version": "10.11.0",
+      "language": "go",
+      "plants": 4,
+      "tp": 0,
+      "recall": 0.0,
+      "precision_vs_traps": 0.0,
+      "precision_conservative": 0.0,
+      "unmatched_review": 1,
+      "deterministic": true,
+      "by_level": {
+        "L1_direct": {
+          "total": 3,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L5_dep_artifact": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        }
+      },
+      "by_asset_type": {
+        "algorithm": {
+          "total": 3,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "library": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        }
+      }
+    },
+    {
+      "tool_id": "cdxgen",
+      "tool_name": "OWASP CycloneDX cdxgen",
+      "maintainer": "OWASP CycloneDX",
+      "license": "Apache-2.0",
+      "version": "10.11.0",
+      "language": "java",
+      "plants": 8,
+      "tp": 0,
+      "recall": 0.0,
+      "precision_vs_traps": 0.0,
+      "precision_conservative": 0.0,
+      "unmatched_review": 1,
+      "deterministic": true,
+      "by_level": {
+        "L1_direct": {
+          "total": 4,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L2_alias": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L3_wrapper": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L4_config": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L5_dep_artifact": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        }
+      },
+      "by_asset_type": {
+        "algorithm": {
+          "total": 6,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "library": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "protocol": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        }
+      }
+    },
+    {
+      "tool_id": "cdxgen",
+      "tool_name": "OWASP CycloneDX cdxgen",
+      "maintainer": "OWASP CycloneDX",
+      "license": "Apache-2.0",
+      "version": "10.11.0",
+      "language": "javascript",
+      "plants": 6,
+      "tp": 0,
+      "recall": 0.0,
+      "precision_vs_traps": 0.0,
+      "precision_conservative": 0.0,
+      "unmatched_review": 0,
+      "deterministic": true,
+      "by_level": {
+        "L1_direct": {
+          "total": 3,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L2_alias": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L4_config": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L5_dep_artifact": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        }
+      },
+      "by_asset_type": {
+        "algorithm": {
+          "total": 4,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "library": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "protocol": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        }
+      }
+    },
+    {
+      "tool_id": "cdxgen",
+      "tool_name": "OWASP CycloneDX cdxgen",
+      "maintainer": "OWASP CycloneDX",
+      "license": "Apache-2.0",
+      "version": "10.11.0",
+      "language": "python",
+      "plants": 11,
+      "tp": 0,
+      "recall": 0.0,
+      "precision_vs_traps": 0.0,
+      "precision_conservative": 0.0,
+      "unmatched_review": 2,
+      "deterministic": true,
+      "by_level": {
+        "L1_direct": {
           "total": 5,
-          "matched": 5,
-          "recall": 1.0
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L2_alias": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L4_config": {
+          "total": 2,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L5_dep_artifact": {
+          "total": 3,
+          "matched": 0,
+          "recall": 0.0
+        }
+      },
+      "by_asset_type": {
+        "algorithm": {
+          "total": 7,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "certificate": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "library": {
+          "total": 2,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "protocol": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        }
+      }
+    },
+    {
+      "tool_id": "cdxgen",
+      "tool_name": "OWASP CycloneDX cdxgen",
+      "maintainer": "OWASP CycloneDX",
+      "license": "Apache-2.0",
+      "version": "10.11.0",
+      "language": "rust",
+      "plants": 4,
+      "tp": 0,
+      "recall": 0.0,
+      "precision_vs_traps": 0.0,
+      "precision_conservative": 0.0,
+      "unmatched_review": 4,
+      "deterministic": true,
+      "by_level": {
+        "L1_direct": {
+          "total": 3,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L5_dep_artifact": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        }
+      },
+      "by_asset_type": {
+        "algorithm": {
+          "total": 3,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "library": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
         }
       }
     },
@@ -1317,34 +1606,24 @@
       "license": "MIT",
       "version": "0.8.0",
       "language": "c",
-      "plants": 5,
-      "tp": 5,
+      "plants": 3,
+      "tp": 3,
       "recall": 1.0,
-      "precision_vs_traps": 1.0,
-      "precision_conservative": 1.0,
+      "precision_vs_traps": 0.75,
+      "precision_conservative": 0.75,
       "unmatched_review": 0,
       "deterministic": true,
       "by_level": {
         "L1_direct": {
-          "total": 4,
-          "matched": 4,
-          "recall": 1.0
-        },
-        "L5_dep_artifact": {
-          "total": 1,
-          "matched": 1,
+          "total": 3,
+          "matched": 3,
           "recall": 1.0
         }
       },
       "by_asset_type": {
         "algorithm": {
-          "total": 4,
-          "matched": 4,
-          "recall": 1.0
-        },
-        "dependency": {
-          "total": 1,
-          "matched": 1,
+          "total": 3,
+          "matched": 3,
           "recall": 1.0
         }
       }
@@ -1356,24 +1635,34 @@
       "license": "MIT",
       "version": "0.8.0",
       "language": "go",
-      "plants": 5,
-      "tp": 5,
-      "recall": 1.0,
+      "plants": 4,
+      "tp": 3,
+      "recall": 0.75,
       "precision_vs_traps": 1.0,
-      "precision_conservative": 0.4545,
-      "unmatched_review": 6,
+      "precision_conservative": 0.5,
+      "unmatched_review": 3,
       "deterministic": true,
       "by_level": {
         "L1_direct": {
-          "total": 5,
-          "matched": 5,
+          "total": 3,
+          "matched": 2,
+          "recall": 0.6667
+        },
+        "L5_dep_artifact": {
+          "total": 1,
+          "matched": 1,
           "recall": 1.0
         }
       },
       "by_asset_type": {
         "algorithm": {
-          "total": 5,
-          "matched": 5,
+          "total": 3,
+          "matched": 2,
+          "recall": 0.6667
+        },
+        "library": {
+          "total": 1,
+          "matched": 1,
           "recall": 1.0
         }
       }
@@ -1385,59 +1674,54 @@
       "license": "MIT",
       "version": "0.8.0",
       "language": "java",
-      "plants": 28,
-      "tp": 28,
+      "plants": 8,
+      "tp": 8,
       "recall": 1.0,
       "precision_vs_traps": 1.0,
-      "precision_conservative": 0.6829,
-      "unmatched_review": 13,
+      "precision_conservative": 0.8,
+      "unmatched_review": 2,
       "deterministic": true,
       "by_level": {
         "L1_direct": {
-          "total": 10,
-          "matched": 10,
+          "total": 4,
+          "matched": 4,
           "recall": 1.0
         },
         "L2_alias": {
-          "total": 6,
-          "matched": 6,
+          "total": 1,
+          "matched": 1,
           "recall": 1.0
         },
         "L3_wrapper": {
-          "total": 3,
-          "matched": 3,
+          "total": 1,
+          "matched": 1,
           "recall": 1.0
         },
         "L4_config": {
-          "total": 6,
-          "matched": 6,
+          "total": 1,
+          "matched": 1,
           "recall": 1.0
         },
         "L5_dep_artifact": {
-          "total": 3,
-          "matched": 3,
+          "total": 1,
+          "matched": 1,
           "recall": 1.0
         }
       },
       "by_asset_type": {
         "algorithm": {
-          "total": 22,
-          "matched": 22,
+          "total": 6,
+          "matched": 6,
           "recall": 1.0
         },
-        "certificate": {
+        "library": {
           "total": 1,
           "matched": 1,
           "recall": 1.0
         },
-        "dependency": {
-          "total": 2,
-          "matched": 2,
-          "recall": 1.0
-        },
         "protocol": {
-          "total": 3,
-          "matched": 3,
+          "total": 1,
+          "matched": 1,
           "recall": 1.0
         }
       }
@@ -1449,40 +1733,50 @@
       "license": "MIT",
       "version": "0.8.0",
       "language": "javascript",
-      "plants": 7,
-      "tp": 5,
-      "recall": 0.7143,
-      "precision_vs_traps": 1.0,
-      "precision_conservative": 0.7143,
+      "plants": 6,
+      "tp": 4,
+      "recall": 0.6667,
+      "precision_vs_traps": 0.8,
+      "precision_conservative": 0.5714,
       "unmatched_review": 2,
       "deterministic": true,
       "by_level": {
         "L1_direct": {
-          "total": 4,
+          "total": 3,
           "matched": 3,
-          "recall": 0.75
+          "recall": 1.0
         },
         "L2_alias": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "L4_config": {
           "total": 1,
           "matched": 1,
           "recall": 1.0
         },
         "L5_dep_artifact": {
-          "total": 2,
-          "matched": 1,
-          "recall": 0.5
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
         }
       },
       "by_asset_type": {
         "algorithm": {
-          "total": 5,
-          "matched": 4,
-          "recall": 0.8
+          "total": 4,
+          "matched": 3,
+          "recall": 0.75
         },
-        "dependency": {
-          "total": 2,
+        "library": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
+        },
+        "protocol": {
+          "total": 1,
           "matched": 1,
-          "recall": 0.5
+          "recall": 1.0
         }
       }
     },
@@ -1493,60 +1787,55 @@
       "license": "MIT",
       "version": "0.8.0",
       "language": "python",
-      "plants": 31,
-      "tp": 30,
-      "recall": 0.9677,
-      "precision_vs_traps": 0.9677,
-      "precision_conservative": 0.6977,
-      "unmatched_review": 12,
+      "plants": 11,
+      "tp": 11,
+      "recall": 1.0,
+      "precision_vs_traps": 0.8462,
+      "precision_conservative": 0.6471,
+      "unmatched_review": 4,
       "deterministic": true,
       "by_level": {
         "L1_direct": {
-          "total": 8,
-          "matched": 8,
+          "total": 5,
+          "matched": 5,
           "recall": 1.0
         },
         "L2_alias": {
-          "total": 7,
-          "matched": 7,
+          "total": 1,
+          "matched": 1,
           "recall": 1.0
         },
-        "L3_wrapper": {
-          "total": 3,
-          "matched": 2,
-          "recall": 0.6667
-        },
         "L4_config": {
-          "total": 8,
-          "matched": 8,
+          "total": 2,
+          "matched": 2,
           "recall": 1.0
         },
         "L5_dep_artifact": {
-          "total": 5,
-          "matched": 5,
+          "total": 3,
+          "matched": 3,
           "recall": 1.0
         }
       },
       "by_asset_type": {
         "algorithm": {
-          "total": 21,
-          "matched": 21,
+          "total": 7,
+          "matched": 7,
           "recall": 1.0
         },
         "certificate": {
+          "total": 1,
+          "matched": 1,
+          "recall": 1.0
+        },
+        "library": {
           "total": 2,
           "matched": 2,
           "recall": 1.0
         },
-        "dependency": {
-          "total": 3,
-          "matched": 3,
-          "recall": 1.0
-        },
         "protocol": {
-          "total": 5,
-          "matched": 4,
-          "recall": 0.8
+          "total": 1,
+          "matched": 1,
+          "recall": 1.0
         }
       }
     },
@@ -1557,25 +1846,35 @@
       "license": "MIT",
       "version": "0.8.0",
       "language": "rust",
-      "plants": 5,
-      "tp": 4,
-      "recall": 0.8,
-      "precision_vs_traps": 1.0,
-      "precision_conservative": 0.5,
-      "unmatched_review": 4,
+      "plants": 4,
+      "tp": 2,
+      "recall": 0.5,
+      "precision_vs_traps": 0.6667,
+      "precision_conservative": 0.4,
+      "unmatched_review": 2,
       "deterministic": true,
       "by_level": {
         "L1_direct": {
-          "total": 5,
-          "matched": 4,
-          "recall": 0.8
+          "total": 3,
+          "matched": 2,
+          "recall": 0.6667
+        },
+        "L5_dep_artifact": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
         }
       },
       "by_asset_type": {
         "algorithm": {
-          "total": 5,
-          "matched": 4,
-          "recall": 0.8
+          "total": 3,
+          "matched": 2,
+          "recall": 0.6667
+        },
+        "library": {
+          "total": 1,
+          "matched": 0,
+          "recall": 0.0
         }
       }
     }
