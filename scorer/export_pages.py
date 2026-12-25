@@ -19,14 +19,11 @@ def _sum_level(by_level: dict, keys: list[str]) -> str:
     return f"{hit}/{tot}" if tot else "0/0"
 
 
-def main() -> None:
-    tools_reg = json.loads((ROOT / "tools.json").read_text(encoding="utf-8"))
-    pub_res = json.loads((ROOT / "results" / "public_results.json").read_text(encoding="utf-8"))
-
+def _extract_rows(tools_reg: dict, res_data: dict) -> list[dict]:
     rows = []
     for t in tools_reg.get("tools", []):
         tid = t["id"]
-        tdata = pub_res.get("tools", {}).get(tid, {})
+        tdata = res_data.get("tools", {}).get(tid, {})
         langs = tdata.get("languages", {})
         for lang, ldata in langs.items():
             sc = ldata.get("score", {})
@@ -50,12 +47,24 @@ def main() -> None:
                 "by_level": sc.get("by_level", {}),
                 "by_asset_type": sc.get("by_asset_type", {}),
             })
+    return rows
+
+
+def main() -> None:
+    tools_reg = json.loads((ROOT / "tools.json").read_text(encoding="utf-8"))
+    pub_res = json.loads((ROOT / "results" / "public_results.json").read_text(encoding="utf-8"))
+    hidden_path = ROOT / "results" / "hidden_results.json"
+    hidden_res = json.loads(hidden_path.read_text(encoding="utf-8")) if hidden_path.exists() else {"tools": {}}
+
+    rows = _extract_rows(tools_reg, pub_res)
+    hidden_rows = _extract_rows(tools_reg, hidden_res)
 
     out = {
         "benchmark_version": tools_reg.get("benchmark_version", "0.1.0"),
         "suite": "public",
         "tools": tools_reg.get("tools", []),
         "leaderboard": rows,
+        "hidden_leaderboard": hidden_rows,
     }
     out_path = ROOT / "docs" / "data" / "leaderboard.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
