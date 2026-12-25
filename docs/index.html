@@ -230,6 +230,7 @@
       min-width: 118px;
     }
     .bar-track {
+      display: block;
       width: 56px;
       height: 6px;
       background: var(--track);
@@ -238,6 +239,7 @@
       flex-shrink: 0;
     }
     .bar-fill {
+      display: block;
       height: 100%;
       background: var(--ink);
       border-radius: 999px;
@@ -453,14 +455,15 @@
       document.getElementById("bench-ver").textContent = "v" + data.benchmark_version;
 
       const allLangs = [...new Set(data.leaderboard.map((r) => r.language))];
-      const maxPlants = Math.max(0, ...[...new Set(allLangs.map((l) => {
-        const match = data.leaderboard.find((r) => r.language === l);
-        return match ? match.plants : 0;
-      }))].reduce((acc, n) => [acc[0] + n], [0]));
+      const totalPlants = allLangs.reduce((sum, l) => {
+        const rowsForLang = data.leaderboard.filter((r) => r.language === l);
+        const maxForLang = rowsForLang.reduce((m, r) => Math.max(m, r.plants || 0), 0);
+        return sum + maxForLang;
+      }, 0);
 
       document.getElementById("stat-tools").textContent = String(data.tools.length);
       document.getElementById("stat-langs").textContent = String(allLangs.length);
-      document.getElementById("stat-plants").textContent = String(maxPlants);
+      document.getElementById("stat-plants").textContent = String(totalPlants);
 
       const pct = (v) => (v * 100).toFixed(1) + "%";
       const sumLevel = (byLevel, keys) => {
