@@ -965,6 +965,340 @@
           }
         }
       }
+    },
+    "quantumshield": {
+      "version": "0.8.0",
+      "languages": {
+        "c": {
+          "determinism": {
+            "deterministic": true,
+            "sha256_run1": "fc767f17e714120262d21be89cae4274a09b3af5cd8c576bc9cb357e3db4361e",
+            "sha256_run2": "fc767f17e714120262d21be89cae4274a09b3af5cd8c576bc9cb357e3db4361e",
+            "duration_sec_run1": 0.128,
+            "duration_sec_run2": 0.127
+          },
+          "score": {
+            "total_plants": 5,
+            "total_traps": 1,
+            "true_positives": 5,
+            "false_negatives": 0,
+            "trap_false_positives": 0,
+            "unmatched_for_review": 0,
+            "recall": 1.0,
+            "precision_vs_traps": 1.0,
+            "precision_conservative": 1.0,
+            "by_level": {
+              "L1_direct": {
+                "total": 4,
+                "matched": 4,
+                "recall": 1.0
+              },
+              "L5_dep_artifact": {
+                "total": 1,
+                "matched": 1,
+                "recall": 1.0
+              }
+            },
+            "by_asset_type": {
+              "algorithm": {
+                "total": 4,
+                "matched": 4,
+                "recall": 1.0
+              },
+              "dependency": {
+                "total": 1,
+                "matched": 1,
+                "recall": 1.0
+              }
+            },
+            "missed_ids": [],
+            "trap_hits": []
+          }
+        },
+        "go": {
+          "determinism": {
+            "deterministic": true,
+            "sha256_run1": "60454445c7f6119de92dfb7f850afbbb38621c7c6e3917e38e6c2f00b306e77d",
+            "sha256_run2": "60454445c7f6119de92dfb7f850afbbb38621c7c6e3917e38e6c2f00b306e77d",
+            "duration_sec_run1": 0.136,
+            "duration_sec_run2": 0.14
+          },
+          "score": {
+            "total_plants": 5,
+            "total_traps": 1,
+            "true_positives": 5,
+            "false_negatives": 0,
+            "trap_false_positives": 0,
+            "unmatched_for_review": 5,
+            "recall": 1.0,
+            "precision_vs_traps": 1.0,
+            "precision_conservative": 0.5,
+            "by_level": {
+              "L1_direct": {
+                "total": 5,
+                "matched": 5,
+                "recall": 1.0
+              }
+            },
+            "by_asset_type": {
+              "algorithm": {
+                "total": 5,
+                "matched": 5,
+                "recall": 1.0
+              }
+            },
+            "missed_ids": [],
+            "trap_hits": []
+          }
+        },
+        "java": {
+          "determinism": {
+            "deterministic": true,
+            "sha256_run1": "9a6c576ca04478784179bcbd73e6f6bd8741f28b1e93e14f69a5371a2a2d9521",
+            "sha256_run2": "9a6c576ca04478784179bcbd73e6f6bd8741f28b1e93e14f69a5371a2a2d9521",
+            "duration_sec_run1": 0.191,
+            "duration_sec_run2": 0.189
+          },
+          "score": {
+            "total_plants": 28,
+            "total_traps": 3,
+            "true_positives": 28,
+            "false_negatives": 0,
+            "trap_false_positives": 0,
+            "unmatched_for_review": 13,
+            "recall": 1.0,
+            "precision_vs_traps": 1.0,
+            "precision_conservative": 0.6829,
+            "by_level": {
+              "L1_direct": {
+                "total": 10,
+                "matched": 10,
+                "recall": 1.0
+              },
+              "L2_alias": {
+                "total": 6,
+                "matched": 6,
+                "recall": 1.0
+              },
+              "L3_wrapper": {
+                "total": 3,
+                "matched": 3,
+                "recall": 1.0
+              },
+              "L4_config": {
+                "total": 6,
+                "matched": 6,
+                "recall": 1.0
+              },
+              "L5_dep_artifact": {
+                "total": 3,
+                "matched": 3,
+                "recall": 1.0
+              }
+            },
+            "by_asset_type": {
+              "algorithm": {
+                "total": 22,
+                "matched": 22,
+                "recall": 1.0
+              },
+              "certificate": {
+                "total": 1,
+                "matched": 1,
+                "recall": 1.0
+              },
+              "dependency": {
+                "total": 2,
+                "matched": 2,
+                "recall": 1.0
+              },
+              "protocol": {
+                "total": 3,
+                "matched": 3,
+                "recall": 1.0
+              }
+            },
+            "missed_ids": [],
+            "trap_hits": []
+          }
+        },
+        "javascript": {
+          "determinism": {
+            "deterministic": true,
+            "sha256_run1": "a6e3ef72362c4b53eae97ca108a6005ebf8e36ee251a2ada91b0c66acc2b013f",
+            "sha256_run2": "a6e3ef72362c4b53eae97ca108a6005ebf8e36ee251a2ada91b0c66acc2b013f",
+            "duration_sec_run1": 0.128,
+            "duration_sec_run2": 0.129
+          },
+          "score": {
+            "total_plants": 7,
+            "total_traps": 0,
+            "true_positives": 6,
+            "false_negatives": 1,
+            "trap_false_positives": 0,
+            "unmatched_for_review": 1,
+            "recall": 0.8571,
+            "precision_vs_traps": 1.0,
+            "precision_conservative": 0.8571,
+            "by_level": {
+              "L1_direct": {
+                "total": 4,
+                "matched": 4,
+                "recall": 1.0
+              },
+              "L2_alias": {
+                "total": 1,
+                "matched": 1,
+                "recall": 1.0
+              },
+              "L5_dep_artifact": {
+                "total": 2,
+                "matched": 1,
+                "recall": 0.5
+              }
+            },
+            "by_asset_type": {
+              "algorithm": {
+                "total": 5,
+                "matched": 5,
+                "recall": 1.0
+              },
+              "dependency": {
+                "total": 2,
+                "matched": 1,
+                "recall": 0.5
+              }
+            },
+            "missed_ids": [
+              "PUB-JS-007"
+            ],
+            "trap_hits": []
+          }
+        },
+        "python": {
+          "determinism": {
+            "deterministic": true,
+            "sha256_run1": "1eec4bb798bd568d9f2b3a33243908715adf8925962f34c9d5e68bf903ce8d27",
+            "sha256_run2": "1eec4bb798bd568d9f2b3a33243908715adf8925962f34c9d5e68bf903ce8d27",
+            "duration_sec_run1": 0.18,
+            "duration_sec_run2": 0.175
+          },
+          "score": {
+            "total_plants": 31,
+            "total_traps": 3,
+            "true_positives": 30,
+            "false_negatives": 1,
+            "trap_false_positives": 1,
+            "unmatched_for_review": 12,
+            "recall": 0.9677,
+            "precision_vs_traps": 0.9677,
+            "precision_conservative": 0.6977,
+            "by_level": {
+              "L1_direct": {
+                "total": 8,
+                "matched": 8,
+                "recall": 1.0
+              },
+              "L2_alias": {
+                "total": 7,
+                "matched": 7,
+                "recall": 1.0
+              },
+              "L3_wrapper": {
+                "total": 3,
+                "matched": 2,
+                "recall": 0.6667
+              },
+              "L4_config": {
+                "total": 8,
+                "matched": 8,
+                "recall": 1.0
+              },
+              "L5_dep_artifact": {
+                "total": 5,
+                "matched": 5,
+                "recall": 1.0
+              }
+            },
+            "by_asset_type": {
+              "algorithm": {
+                "total": 21,
+                "matched": 21,
+                "recall": 1.0
+              },
+              "certificate": {
+                "total": 2,
+                "matched": 2,
+                "recall": 1.0
+              },
+              "dependency": {
+                "total": 3,
+                "matched": 3,
+                "recall": 1.0
+              },
+              "protocol": {
+                "total": 5,
+                "matched": 4,
+                "recall": 0.8
+              }
+            },
+            "missed_ids": [
+              "PUB-PY-018"
+            ],
+            "trap_hits": [
+              {
+                "trap_id": "PUB-PY-033",
+                "file": "order_gateway/shared/constants.py",
+                "line": 11,
+                "finding": {
+                  "algorithm": "rsa-2048",
+                  "raw_name": "RSA",
+                  "asset_type": "algorithm",
+                  "file": "order_gateway/shared/constants.py",
+                  "line": 11,
+                  "evidence": "RSA"
+                }
+              }
+            ]
+          }
+        },
+        "rust": {
+          "determinism": {
+            "deterministic": true,
+            "sha256_run1": "ea29013d3d975e8539304a50bcd264cc6654360e584ae38cae3952adeac4a481",
+            "sha256_run2": "ea29013d3d975e8539304a50bcd264cc6654360e584ae38cae3952adeac4a481",
+            "duration_sec_run1": 0.127,
+            "duration_sec_run2": 0.131
+          },
+          "score": {
+            "total_plants": 5,
+            "total_traps": 1,
+            "true_positives": 5,
+            "false_negatives": 0,
+            "trap_false_positives": 0,
+            "unmatched_for_review": 2,
+            "recall": 1.0,
+            "precision_vs_traps": 1.0,
+            "precision_conservative": 0.7143,
+            "by_level": {
+              "L1_direct": {
+                "total": 5,
+                "matched": 5,
+                "recall": 1.0
+              }
+            },
+            "by_asset_type": {
+              "algorithm": {
+                "total": 5,
+                "matched": 5,
+                "recall": 1.0
+              }
+            },
+            "missed_ids": [],
+            "trap_hits": []
+          }
+        }
+      }
     }
   }
 }

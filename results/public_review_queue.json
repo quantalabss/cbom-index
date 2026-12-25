@@ -736,6 +736,283 @@
           "evidence": "argon2"
         }
       ]
+    },
+    "quantumshield": {
+      "c": [],
+      "go": [
+        {
+          "algorithm": "elliptic-curve cryptography (ecdsa, ecdh, eddsa, x25519)",
+          "raw_name": "Elliptic-curve cryptography (ECDSA, ECDH, EdDSA, X25519)",
+          "asset_type": "algorithm",
+          "file": "cmd/gateway/main.go",
+          "line": 6,
+          "evidence": "Elliptic-curve cryptography (ECDSA, ECDH, EdDSA, X25519)"
+        },
+        {
+          "algorithm": "elliptic-curve cryptography (ecdsa, ecdh, eddsa, x25519)",
+          "raw_name": "Elliptic-curve cryptography (ECDSA, ECDH, EdDSA, X25519)",
+          "asset_type": "algorithm",
+          "file": "cmd/gateway/main.go",
+          "line": 7,
+          "evidence": "Elliptic-curve cryptography (ECDSA, ECDH, EdDSA, X25519)"
+        },
+        {
+          "algorithm": "post-quantum algorithm referenced (ml-kem, ml-dsa, slh-dsa or similar)",
+          "raw_name": "Post-quantum algorithm referenced (ML-KEM, ML-DSA, SLH-DSA or similar)",
+          "asset_type": "algorithm",
+          "file": "cmd/gateway/main.go",
+          "line": 8,
+          "evidence": "Post-quantum algorithm referenced (ML-KEM, ML-DSA, SLH-DSA or similar)"
+        },
+        {
+          "algorithm": "cryptographically secure random number generator",
+          "raw_name": "Cryptographically secure random number generator",
+          "asset_type": "algorithm",
+          "file": "cmd/gateway/main.go",
+          "line": 9,
+          "evidence": "Cryptographically secure random number generator"
+        },
+        {
+          "algorithm": "golang.org/x/crypto",
+          "raw_name": "golang.org/x/crypto",
+          "asset_type": "dependency",
+          "file": "go.mod",
+          "line": 5,
+          "evidence": "golang.org/x/crypto"
+        }
+      ],
+      "java": [
+        {
+          "algorithm": "aes-256-gcm",
+          "raw_name": "AES-GCM",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/MainTest.java",
+          "line": 17,
+          "evidence": "AES-GCM"
+        },
+        {
+          "algorithm": "hmac-sha256",
+          "raw_name": "HMAC-SHA256",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/shared/CipherFacade.java",
+          "line": 24,
+          "evidence": "HMAC-SHA256"
+        },
+        {
+          "algorithm": "md5",
+          "raw_name": "MD5",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/MainTest.java",
+          "line": 11,
+          "evidence": "MD5"
+        },
+        {
+          "algorithm": "rsa-2048",
+          "raw_name": "RSA-2048",
+          "asset_type": "algorithm",
+          "file": "certs/gateway-rsa.key",
+          "line": 1,
+          "evidence": "RSA-2048"
+        },
+        {
+          "algorithm": "sha-1",
+          "raw_name": "SHA-1",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/MainTest.java",
+          "line": 12,
+          "evidence": "SHA-1"
+        },
+        {
+          "algorithm": "sha-512",
+          "raw_name": "SHA-512",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/MainTest.java",
+          "line": 13,
+          "evidence": "SHA-512"
+        },
+        {
+          "algorithm": "sha3-256",
+          "raw_name": "SHA3-256",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/MainTest.java",
+          "line": 14,
+          "evidence": "SHA3-256"
+        },
+        {
+          "algorithm": "rsa-2048",
+          "raw_name": "RSA",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/shared/CryptoConstants.java",
+          "line": 13,
+          "evidence": "RSA"
+        },
+        {
+          "algorithm": "elliptic-curve cryptography (ecdsa, ecdh, eddsa, x25519)",
+          "raw_name": "Elliptic-curve cryptography (ECDSA, ECDH, EdDSA, X25519)",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/MainTest.java",
+          "line": 22,
+          "evidence": "Elliptic-curve cryptography (ECDSA, ECDH, EdDSA, X25519)"
+        },
+        {
+          "algorithm": "elliptic-curve cryptography (ecdsa, ecdh, eddsa, x25519)",
+          "raw_name": "Elliptic-curve cryptography (ECDSA, ECDH, EdDSA, X25519)",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/service/SettlementService.java",
+          "line": 51,
+          "evidence": "Elliptic-curve cryptography (ECDSA, ECDH, EdDSA, X25519)"
+        },
+        {
+          "algorithm": "weak cipher or hash (des, 3des, rc4, rc2, md4)",
+          "raw_name": "Weak cipher or hash (DES, 3DES, RC4, RC2, MD4)",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/service/SettlementService.java",
+          "line": 20,
+          "evidence": "Weak cipher or hash (DES, 3DES, RC4, RC2, MD4)"
+        },
+        {
+          "algorithm": "private key embedded in source",
+          "raw_name": "Private key embedded in source",
+          "asset_type": "related-crypto-material",
+          "file": "certs/gateway-rsa.key",
+          "line": 1,
+          "evidence": "Private key embedded in source"
+        },
+        {
+          "algorithm": "cryptographically secure random number generator",
+          "raw_name": "Cryptographically secure random number generator",
+          "asset_type": "algorithm",
+          "file": "src/com/example/paycore/shared/CipherFacade.java",
+          "line": 17,
+          "evidence": "Cryptographically secure random number generator"
+        }
+      ],
+      "javascript": [
+        {
+          "algorithm": "md5",
+          "raw_name": "MD5",
+          "asset_type": "algorithm",
+          "file": "src/session_service.ts",
+          "line": 5,
+          "evidence": "MD5"
+        }
+      ],
+      "python": [
+        {
+          "algorithm": "aes-256-gcm",
+          "raw_name": "AES-256-GCM",
+          "asset_type": "algorithm",
+          "file": "config/sshd_config",
+          "line": 3,
+          "evidence": "AES-256-GCM"
+        },
+        {
+          "algorithm": "ecdsa-p256",
+          "raw_name": "ECDSA-P256",
+          "asset_type": "algorithm",
+          "file": "certs/service-ec.key",
+          "line": 1,
+          "evidence": "ECDSA-P256"
+        },
+        {
+          "algorithm": "ed25519",
+          "raw_name": "Ed25519",
+          "asset_type": "algorithm",
+          "file": "config/sshd_config",
+          "line": 4,
+          "evidence": "Ed25519"
+        },
+        {
+          "algorithm": "rsa-2048",
+          "raw_name": "RSA-2048",
+          "asset_type": "algorithm",
+          "file": "certs/service-rsa.key",
+          "line": 1,
+          "evidence": "RSA-2048"
+        },
+        {
+          "algorithm": "tlsv1.2",
+          "raw_name": "TLSv1.2",
+          "asset_type": "protocol",
+          "file": "order_gateway/services/legacy_compat.py",
+          "line": 12,
+          "evidence": "TLSv1.2"
+        },
+        {
+          "algorithm": "tlsv1.3",
+          "raw_name": "TLSv1.3",
+          "asset_type": "protocol",
+          "file": "order_gateway/services/ingest.py",
+          "line": 32,
+          "evidence": "TLSv1.3"
+        },
+        {
+          "algorithm": "curve25519-sha256",
+          "raw_name": "curve25519-sha256",
+          "asset_type": "algorithm",
+          "file": "config/sshd_config",
+          "line": 2,
+          "evidence": "curve25519-sha256"
+        },
+        {
+          "algorithm": "rsa-sha2-256",
+          "raw_name": "rsa-sha2-256",
+          "asset_type": "algorithm",
+          "file": "config/sshd_config",
+          "line": 4,
+          "evidence": "rsa-sha2-256"
+        },
+        {
+          "algorithm": "weak cipher or hash (des, 3des, rc4, rc2, md4)",
+          "raw_name": "Weak cipher or hash (DES, 3DES, RC4, RC2, MD4)",
+          "asset_type": "algorithm",
+          "file": "order_gateway/services/ingest.py",
+          "line": 42,
+          "evidence": "Weak cipher or hash (DES, 3DES, RC4, RC2, MD4)"
+        },
+        {
+          "algorithm": "weak cipher or hash (des, 3des, rc4, rc2, md4)",
+          "raw_name": "Weak cipher or hash (DES, 3DES, RC4, RC2, MD4)",
+          "asset_type": "algorithm",
+          "file": "order_gateway/services/legacy_compat.py",
+          "line": 6,
+          "evidence": "Weak cipher or hash (DES, 3DES, RC4, RC2, MD4)"
+        },
+        {
+          "algorithm": "private key embedded in source",
+          "raw_name": "Private key embedded in source",
+          "asset_type": "related-crypto-material",
+          "file": "certs/service-ec.key",
+          "line": 1,
+          "evidence": "Private key embedded in source"
+        },
+        {
+          "algorithm": "private key embedded in source",
+          "raw_name": "Private key embedded in source",
+          "asset_type": "related-crypto-material",
+          "file": "certs/service-rsa.key",
+          "line": 1,
+          "evidence": "Private key embedded in source"
+        }
+      ],
+      "rust": [
+        {
+          "algorithm": "post-quantum algorithm referenced (ml-kem, ml-dsa, slh-dsa or similar)",
+          "raw_name": "Post-quantum algorithm referenced (ML-KEM, ML-DSA, SLH-DSA or similar)",
+          "asset_type": "algorithm",
+          "file": "Cargo.toml",
+          "line": 10,
+          "evidence": "Post-quantum algorithm referenced (ML-KEM, ML-DSA, SLH-DSA or similar)"
+        },
+        {
+          "algorithm": "post-quantum algorithm referenced (ml-kem, ml-dsa, slh-dsa or similar)",
+          "raw_name": "Post-quantum algorithm referenced (ML-KEM, ML-DSA, SLH-DSA or similar)",
+          "asset_type": "algorithm",
+          "file": "src/lib.rs",
+          "line": 4,
+          "evidence": "Post-quantum algorithm referenced (ML-KEM, ML-DSA, SLH-DSA or similar)"
+        }
+      ]
     }
   }
 }

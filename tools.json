@@ -40,6 +40,19 @@
       "surfaces": ["certificates", "keys", "secrets", "openssl-config"],
       "languages": ["directory", "container"],
       "notes": "Scans directories and images for certificates, keys, secrets, and configs (does not scan Python/Java source code)."
+    },
+    {
+      "id": "quantumshield",
+      "name": "QuantumShield",
+      "maintainer": "Komarapu Jordan Ephraim",
+      "repo": "https://github.com/komarapujordanephraim-creator/quantumshield",
+      "homepage": "https://github.com/komarapujordanephraim-creator/quantumshield",
+      "license": "MIT",
+      "pinned_version": "0.8.0",
+      "adapter": "adapters/quantumshield.py",
+      "surfaces": ["source", "dependencies", "config", "certificates", "keys"],
+      "languages": ["python", "java", "javascript", "typescript", "go", "rust", "c"],
+      "notes": "Run with python -m quantumshield scan --cbom --fail-on none."
     }
   ]
 }
