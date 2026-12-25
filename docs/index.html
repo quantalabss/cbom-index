@@ -520,29 +520,6 @@
         document.getElementById("stat-suite").textContent = activeSuite === "hidden" ? "Hidden (Blind)" : "Public";
       };
 
-      let activeSuite = (data.hidden_leaderboard && data.hidden_leaderboard.length) ? "hidden" : "public";
-      let activeLang = "all";
-
-      const getSuiteRows = () => {
-        if (activeSuite === "hidden" && data.hidden_leaderboard && data.hidden_leaderboard.length) {
-          return data.hidden_leaderboard;
-        }
-        return data.leaderboard || [];
-      };
-
-      const updateStats = (suiteRows) => {
-        const allLangs = [...new Set(suiteRows.map((r) => r.language))];
-        const totalPlants = allLangs.reduce((sum, l) => {
-          const rowsForLang = suiteRows.filter((r) => r.language === l);
-          const maxForLang = rowsForLang.reduce((m, r) => Math.max(m, r.plants || 0), 0);
-          return sum + maxForLang;
-        }, 0);
-        document.getElementById("stat-tools").textContent = String(data.tools.length);
-        document.getElementById("stat-langs").textContent = String(allLangs.length);
-        document.getElementById("stat-plants").textContent = String(totalPlants);
-        document.getElementById("stat-suite").textContent = activeSuite === "hidden" ? "Hidden (Blind)" : "Public";
-      };
-
       const pct = (v) => (v * 100).toFixed(1) + "%";
       const sumLevel = (byLevel, keys) => {
         let tot = 0, hit = 0;
