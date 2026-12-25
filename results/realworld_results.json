@@ -1,0 +1,276 @@
+{
+  "targets": [
+    {
+      "id": "nginx",
+      "label": "NGINX (release-1.31.11)",
+      "stack": "C / OpenSSL"
+    },
+    {
+      "id": "open5gs",
+      "label": "Open5GS (v2.8.0)",
+      "stack": "C + Node.js 5G Core"
+    },
+    {
+      "id": "NodeGoat",
+      "label": "OWASP NodeGoat",
+      "stack": "JavaScript / Node.js"
+    },
+    {
+      "id": "binary-keystore-pack",
+      "label": "Binary & Keystore Pack",
+      "stack": "ELF / DER / P12 / JKS"
+    }
+  ],
+  "tools": {
+    "qcbom": {
+      "nginx": {
+        "duration_sec": 1.69,
+        "exit_code": 0,
+        "timed_out": false,
+        "packages": 0,
+        "crypto_assets": 9,
+        "detected_files": [
+          "ngx_crypt.c",
+          "ngx_event_openssl.c",
+          "ngx_event_openssl.h",
+          "ngx_event_openssl_cache.c",
+          "ngx_event_openssl_stapling.c",
+          "ngx_event_quic_openssl_compat.c",
+          "ngx_event_quic_protection.c",
+          "ngx_event_quic_tokens.c",
+          "ngx_http_file_cache.c",
+          "ngx_http_secure_link_module.c",
+          "ngx_http_upstream_round_robin.c",
+          "ngx_http_upstream_sticky_module.c",
+          "ngx_proxy_protocol.c"
+        ]
+      },
+      "open5gs": {
+        "duration_sec": 14.17,
+        "exit_code": 0,
+        "timed_out": false,
+        "packages": 810,
+        "crypto_assets": 46,
+        "detected_files": [
+          "Document.js",
+          "amf.crt",
+          "amf.key",
+          "ausf.crt",
+          "ausf.key",
+          "auth.js",
+          "bsf.crt",
+          "bsf.key",
+          "ca.crt",
+          "ca.key",
+          "curve25519-1.key",
+          "curve25519-3.key",
+          "curve25519-5.key",
+          "hss.crt",
+          "hss.key",
+          "milenage.c",
+          "mme.crt",
+          "mme.key",
+          "nghttp2-server.c",
+          "nrf.crt",
+          "nrf.key",
+          "nssf.crt",
+          "nssf.key",
+          "ogs-sha2-hmac.c",
+          "ogs-sha2.c",
+          "package-lock.json",
+          "pcf.crt",
+          "pcf.key",
+          "pcrf.crt",
+          "pcrf.key",
+          "scp.crt",
+          "scp.key",
+          "secp256r1-2.key",
+          "secp256r1-4.key",
+          "secp256r1-6.key",
+          "sepp1.crt",
+          "sepp1.key",
+          "sepp2.crt",
+          "sepp2.key",
+          "sepp3.crt",
+          "sepp3.key",
+          "server.h",
+          "smf.crt",
+          "smf.key",
+          "snow3g.h",
+          "snow_core.c",
+          "udm.crt",
+          "udm.key",
+          "udr.crt",
+          "udr.key"
+        ]
+      },
+      "NodeGoat": {
+        "duration_sec": 0.08,
+        "exit_code": 0,
+        "timed_out": false,
+        "packages": 1091,
+        "crypto_assets": 4,
+        "detected_files": [
+          "package-lock.json",
+          "server.crt",
+          "server.key"
+        ]
+      },
+      "binary-keystore-pack": {
+        "duration_sec": 0.01,
+        "exit_code": 0,
+        "timed_out": false,
+        "packages": 0,
+        "crypto_assets": 3,
+        "detected_files": [
+          "crypto_worker.so",
+          "device.der"
+        ],
+        "surfaces": {
+          "elf": true,
+          "der": true,
+          "p12": false,
+          "jks": false
+        }
+      }
+    },
+    "quantumshield": {
+      "nginx": {
+        "duration_sec": 42.6,
+        "exit_code": 0,
+        "timed_out": false,
+        "packages": 0,
+        "crypto_assets": 25,
+        "detected_files": [
+          "changes.xml",
+          "ngx_crypt.c",
+          "ngx_event_openssl.c",
+          "ngx_event_openssl.h",
+          "ngx_event_openssl_stapling.c",
+          "ngx_event_quic.c",
+          "ngx_event_quic_protection.c",
+          "ngx_event_quic_tokens.c",
+          "ngx_http_file_cache.c",
+          "ngx_http_grpc_module.c",
+          "ngx_http_proxy_module.c",
+          "ngx_http_request.c",
+          "ngx_http_secure_link_module.c",
+          "ngx_http_ssl_module.c",
+          "ngx_http_ssl_module.h",
+          "ngx_http_upstream_round_robin.c",
+          "ngx_http_upstream_round_robin.h",
+          "ngx_http_upstream_sticky_module.c",
+          "ngx_http_uwsgi_module.c",
+          "ngx_mail.h",
+          "ngx_mail_auth_http_module.c",
+          "ngx_mail_handler.c",
+          "ngx_mail_imap_handler.c",
+          "ngx_mail_imap_module.c",
+          "ngx_mail_parse.c",
+          "ngx_mail_pop3_handler.c",
+          "ngx_mail_pop3_module.c",
+          "ngx_mail_smtp_handler.c",
+          "ngx_mail_smtp_module.c",
+          "ngx_mail_ssl_module.c",
+          "ngx_mail_ssl_module.h",
+          "ngx_proxy_protocol.c",
+          "ngx_sha1.c",
+          "ngx_sha1.h",
+          "ngx_stream_proxy_module.c",
+          "ngx_stream_ssl_module.c",
+          "ngx_stream_ssl_module.h",
+          "ngx_stream_ssl_preread_module.c"
+        ]
+      },
+      "open5gs": {
+        "duration_sec": 90.05,
+        "exit_code": -1,
+        "timed_out": true,
+        "packages": 0,
+        "crypto_assets": 0,
+        "detected_files": []
+      },
+      "NodeGoat": {
+        "duration_sec": 0.53,
+        "exit_code": 0,
+        "timed_out": false,
+        "packages": 0,
+        "crypto_assets": 5,
+        "detected_files": [
+          "profile-dao.js",
+          "server.crt",
+          "server.key",
+          "user-dao.js"
+        ]
+      },
+      "binary-keystore-pack": {
+        "duration_sec": 0.12,
+        "exit_code": 0,
+        "timed_out": false,
+        "packages": 0,
+        "crypto_assets": 0,
+        "detected_files": [],
+        "surfaces": {
+          "elf": false,
+          "der": false,
+          "p12": false,
+          "jks": false
+        }
+      }
+    },
+    "cdxgen": {
+      "nginx": {
+        "duration_sec": 1.4,
+        "exit_code": 1,
+        "timed_out": false,
+        "packages": 0,
+        "crypto_assets": 0,
+        "detected_files": []
+      },
+      "open5gs": {
+        "duration_sec": 1.56,
+        "exit_code": 1,
+        "timed_out": false,
+        "packages": 0,
+        "crypto_assets": 0,
+        "detected_files": []
+      },
+      "NodeGoat": {
+        "duration_sec": 2.66,
+        "exit_code": 1,
+        "timed_out": false,
+        "packages": 1092,
+        "crypto_assets": 0,
+        "detected_files": [
+          "db-reset.js#9",
+          "profile.js#2",
+          "research.js#2",
+          "server.js#11",
+          "server.js#13",
+          "server.js#3",
+          "server.js#4",
+          "server.js#5",
+          "server.js#6",
+          "server.js#8",
+          "server.js#9",
+          "tutorial.js#1",
+          "user-dao.js#1"
+        ]
+      },
+      "binary-keystore-pack": {
+        "duration_sec": 1.32,
+        "exit_code": 1,
+        "timed_out": false,
+        "packages": 0,
+        "crypto_assets": 0,
+        "detected_files": [],
+        "surfaces": {
+          "elf": false,
+          "der": false,
+          "p12": false,
+          "jks": false
+        }
+      }
+    }
+  }
+}

@@ -339,9 +339,10 @@
     <div class="header-inner">
       <a class="brand" href="./">cbom-index <span id="bench-ver" class="brand-ver">v0.1.0</span></a>
       <nav>
-        <a href="#leaderboard">Leaderboard</a>
-        <a href="#methodology">Methodology</a>
-        <a href="#tools">Tools</a>
+        <a href="#overall">Index</a>
+        <a href="#leaderboard">By Language</a>
+        <a href="#realworld">Real Repos</a>
+        <a href="#methodology">Formula</a>
         <a href="#contribute">Submit PR</a>
         <a href="https://github.com/quantalabss/cbom-index" target="_blank" rel="noopener">GitHub</a>
       </nav>
@@ -361,31 +362,60 @@
 
     <section class="stats-strip" aria-label="Benchmark summary">
       <div class="stat-card">
-        <div class="stat-label">Indexed Tools</div>
-        <div class="stat-val" id="stat-tools">-</div>
+        <div class="stat-label">Best Overall Index</div>
+        <div class="stat-val" id="stat-best-overall">-</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Languages</div>
-        <div class="stat-val" id="stat-langs">-</div>
+        <div class="stat-label">Highest Blind Recall</div>
+        <div class="stat-val" id="stat-best-recall">-</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Planted Cases</div>
-        <div class="stat-val" id="stat-plants">-</div>
+        <div class="stat-label">Best Trap Precision</div>
+        <div class="stat-val" id="stat-best-prec">-</div>
       </div>
       <div class="stat-card">
-        <div class="stat-label">Suite</div>
-        <div class="stat-val" id="stat-suite">Hidden (Blind)</div>
+        <div class="stat-label">Broadest Surfaces</div>
+        <div class="stat-val" id="stat-best-surf">-</div>
+      </div>
+    </section>
+
+    <section id="overall">
+      <div class="section-head">
+        <div>
+          <h2 style="margin:0;border:none;padding:0;">1. Overall CBOM Index (0–100)</h2>
+          <p class="sub" style="margin:4px 0 0;">Composite score across Blind Recall (35%), Trap Precision (25%), Real-World Surface Coverage (25%), and Determinism (15%).</p>
+        </div>
+      </div>
+      <div class="card-table">
+        <table>
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Tool</th>
+              <th>Version</th>
+              <th class="num">Index Score</th>
+              <th class="num">Blind Recall</th>
+              <th class="num">Trap Precision</th>
+              <th class="num">Surfaces (7)</th>
+              <th class="num">Deterministic</th>
+            </tr>
+          </thead>
+          <tbody id="overall-body">
+            <tr><td colspan="8">Loading overall index...</td></tr>
+          </tbody>
+        </table>
       </div>
     </section>
 
     <section id="leaderboard">
       <div class="section-head">
         <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
-          <h2 style="margin:0;border:none;padding:0;">1. Accuracy Leaderboard</h2>
+          <h2 style="margin:0;border:none;padding:0;">2. Language &amp; Suite Breakdown</h2>
           <div class="controls" role="group" aria-label="Suite selector">
             <button class="btn active" data-suite="hidden">Hidden (Blind)</button>
             <button class="btn" data-suite="public">Public</button>
           </div>
+          <span class="sub" id="stat-suite-summary"></span>
         </div>
         <div class="controls">
           <button class="btn active" data-lang="all">All</button>
@@ -422,8 +452,41 @@
       </div>
     </section>
 
+    <section id="realworld">
+      <h2>3. Real-World Repositories &amp; Binary/Keystore Surfaces</h2>
+      <p class="sub" style="margin-top:-4px;margin-bottom:12px;">
+        Measured directly on pinned open-source repositories (<code>nginx</code>, <code>open5gs</code>, <code>OWASP NodeGoat</code>) and a compiled ELF + DER + PKCS#12 + JKS pack (90s per-repo timeout).
+      </p>
+      <div class="card-table">
+        <table>
+          <thead>
+            <tr>
+              <th>Tool</th>
+              <th>NGINX (C)</th>
+              <th>Open5GS (11.5k files)</th>
+              <th>NodeGoat (JS)</th>
+              <th>ELF / DER / P12 / JKS</th>
+            </tr>
+          </thead>
+          <tbody id="rw-body">
+            <tr><td colspan="5">Loading real-world results...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
     <section id="methodology">
-      <h2>2. Evaluation Methodology</h2>
+      <h2>4. Scoring Formula &amp; Methodology</h2>
+      <div class="box" style="margin-bottom:16px;">
+        <h3>Composite Index Formula (0–100)</h3>
+        <div class="code-step" style="margin-top:6px;">Index Score = 100 &times; (0.35 &times; BlindRecall + 0.25 &times; TrapPrecision + 0.25 &times; SurfaceCoverage + 0.15 &times; Determinism)</div>
+        <ul>
+          <li><strong>Blind Recall (35%):</strong> <code>TP / Total Plants</code> measured on the private blind suite (source code + keys kept outside the public repo).</li>
+          <li><strong>Trap Precision (25%):</strong> <code>TP / (TP + TrapsFlagged)</code> measuring resistance to comments, docstrings, unused constants, and overwritten variables.</li>
+          <li><strong>Surface Coverage (25%):</strong> Fraction of 7 verified surfaces passed: Source AST (L1–L3), Config (L4), Lockfile Packages, X.509 PEM Certs, Compiled ELF Binaries, DER Certs, and &le;90s completion on 11.5k-file repos.</li>
+          <li><strong>Determinism (15%):</strong> <code>1.0</code> if normalized SHA-256 outputs match identically across two runs on every language, else <code>0.0</code>.</li>
+        </ul>
+      </div>
       <div class="two-col">
         <div class="box">
           <h3>Five Discovery Levels (L1 to L5)</h3>
@@ -514,13 +577,71 @@
           const maxForLang = rowsForLang.reduce((m, r) => Math.max(m, r.plants || 0), 0);
           return sum + maxForLang;
         }, 0);
-        document.getElementById("stat-tools").textContent = String(data.tools.length);
-        document.getElementById("stat-langs").textContent = String(allLangs.length);
-        document.getElementById("stat-plants").textContent = String(totalPlants);
-        document.getElementById("stat-suite").textContent = activeSuite === "hidden" ? "Hidden (Blind)" : "Public";
+        const summaryEl = document.getElementById("stat-suite-summary");
+        if (summaryEl) {
+          summaryEl.textContent = `${allLangs.length} languages · ${totalPlants} planted cases`;
+        }
       };
 
       const pct = (v) => (v * 100).toFixed(1) + "%";
+
+      // Populate Overall Index + Category Winner cards
+      const overall = data.overall_index || [];
+      if (overall.length) {
+        const bestOverall = [...overall].sort((a, b) => b.index_score - a.index_score)[0];
+        const bestRecall = [...overall].sort((a, b) => b.blind_recall - a.blind_recall)[0];
+        const bestPrec = [...overall].sort((a, b) => b.trap_precision - a.trap_precision)[0];
+        const bestSurf = [...overall].sort((a, b) => b.surface_coverage - a.surface_coverage)[0];
+        document.getElementById("stat-best-overall").textContent = `${bestOverall.tool_name} (${bestOverall.index_score})`;
+        document.getElementById("stat-best-recall").textContent = `${bestRecall.tool_name} (${pct(bestRecall.blind_recall)})`;
+        document.getElementById("stat-best-prec").textContent = `${bestPrec.tool_name} (${pct(bestPrec.trap_precision)})`;
+        document.getElementById("stat-best-surf").textContent = `${bestSurf.tool_name} (${bestSurf.surfaces_passed}/${bestSurf.surfaces_total})`;
+
+        document.getElementById("overall-body").innerHTML = overall.map((o, i) => `
+          <tr>
+            <td class="rank">${i + 1}</td>
+            <td><strong>${o.tool_name}</strong></td>
+            <td class="mono">${o.version}</td>
+            <td class="num"><strong>${o.index_score.toFixed(1)}</strong></td>
+            <td class="num">${pct(o.blind_recall)}</td>
+            <td class="num">${pct(o.trap_precision)}</td>
+            <td class="num">${o.surfaces_passed} / ${o.surfaces_total}</td>
+            <td class="num"><span class="pill ${o.deterministic ? "pill-ok" : "pill-bad"}">${o.deterministic ? "Yes" : "No"}</span></td>
+          </tr>
+        `).join("");
+      }
+
+      // Populate Real-World table
+      const rwTools = (data.realworld && data.realworld.tools) || {};
+      const fmtRepo = (entry) => {
+        if (!entry) return "—";
+        if (entry.timed_out) return `<span class="pill pill-bad">Timeout (&gt;90s)</span>`;
+        return `<span class="mono">${entry.duration_sec}s · ${entry.packages} pkgs · ${entry.crypto_assets} crypto</span>`;
+      };
+      const fmtSurfaces = (entry) => {
+        const s = (entry && entry.surfaces) || {};
+        const badges = [
+          ["ELF", s.elf],
+          ["DER", s.der],
+          ["P12", s.p12],
+          ["JKS", s.jks],
+        ].map(([lbl, ok]) => `<span class="pill ${ok ? "pill-ok" : "pill-bad"}" style="margin-right:4px;">${lbl}</span>`);
+        return badges.join("");
+      };
+      document.getElementById("rw-body").innerHTML = data.tools
+        .filter((t) => rwTools[t.id])
+        .map((t) => {
+          const r = rwTools[t.id];
+          return `
+            <tr>
+              <td><strong>${t.name}</strong></td>
+              <td>${fmtRepo(r.nginx)}</td>
+              <td>${fmtRepo(r.open5gs)}</td>
+              <td>${fmtRepo(r.NodeGoat)}</td>
+              <td>${fmtSurfaces(r["binary-keystore-pack"])}</td>
+            </tr>
+          `;
+        }).join("");
       const sumLevel = (byLevel, keys) => {
         let tot = 0, hit = 0;
         for (const k of keys) {

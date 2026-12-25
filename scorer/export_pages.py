@@ -56,16 +56,81 @@ def main() -> None:
     blind_path = ROOT / "results" / "blind_results.json"
     hidden_path = blind_path if blind_path.exists() else (ROOT / "results" / "hidden_results.json")
     hidden_res = json.loads(hidden_path.read_text(encoding="utf-8")) if hidden_path.exists() else {"tools": {}}
+    rw_path = ROOT / "results" / "realworld_results.json"
+    rw_res = json.loads(rw_path.read_text(encoding="utf-8")) if rw_path.exists() else {"targets": [], "tools": {}}
 
     rows = _extract_rows(tools_reg, pub_res)
     hidden_rows = _extract_rows(tools_reg, hidden_res)
+
+    # Compute transparent Overall Index Score (0-100) from Blind Suite + Real-World Surfaces
+    overall_index = []
+    for t in tools_reg.get("tools", []):
+        tid = t["id"]
+        t_hidden = [r for r in hidden_rows if r["tool_id"] == tid]
+        if not t_hidden:
+            continue
+        plants = sum(r["plants"] for r in t_hidden)
+        tp = sum(r["tp"] for r in t_hidden)
+        fp_traps = sum(
+            round(r["tp"] / r["precision_vs_traps"] - r["tp"])
+            for r in t_hidden
+            if r["precision_vs_traps"] < 1 and r["tp"] > 0
+        )
+        recall = (tp / plants) if plants else 0.0
+        trap_prec = (tp / (tp + fp_traps)) if (tp + fp_traps) else 0.0
+        if tp == 0 and fp_traps == 0:
+            trap_prec = 0.0
+        det_ok = all(r["deterministic"] for r in t_hidden)
+
+        # 7 measured surface checks
+        rw = rw_res.get("tools", {}).get(tid, {})
+        has_source = any(
+            sum(r["by_level"].get(k, {}).get("matched", 0) for k in ("L1_direct", "L2_alias", "L3_wrapper")) > 0
+            for r in t_hidden
+        )
+        has_config = any(r["by_level"].get("L4_config", {}).get("matched", 0) > 0 for r in t_hidden)
+        has_deps = (rw.get("NodeGoat", {}).get("packages", 0) > 0) or (rw.get("open5gs", {}).get("packages", 0) > 0)
+        has_certs = any(r["by_level"].get("L5_dep_artifact", {}).get("matched", 0) > 0 for r in t_hidden)
+        bk_surf = rw.get("binary-keystore-pack", {}).get("surfaces", {})
+        has_elf = bool(bk_surf.get("elf"))
+        has_der = bool(bk_surf.get("der"))
+        has_scale = bool(rw.get("open5gs") and not rw["open5gs"].get("timed_out", True))
+        surfaces_map = {
+            "source": has_source,
+            "config": has_config,
+            "deps": has_deps,
+            "certs": has_certs,
+            "elf": has_elf,
+            "der": has_der,
+            "scale": has_scale,
+        }
+        surface_score = sum(1 for v in surfaces_map.values() if v) / len(surfaces_map)
+        index_score = round(100.0 * (0.35 * recall + 0.25 * trap_prec + 0.25 * surface_score + 0.15 * (1.0 if det_ok else 0.0)), 1)
+
+        overall_index.append({
+            "tool_id": tid,
+            "tool_name": t["name"],
+            "version": t_hidden[0]["version"],
+            "index_score": index_score,
+            "blind_recall": round(recall, 4),
+            "trap_precision": round(trap_prec, 4),
+            "surface_coverage": round(surface_score, 4),
+            "surfaces_passed": sum(1 for v in surfaces_map.values() if v),
+            "surfaces_total": len(surfaces_map),
+            "surfaces": surfaces_map,
+            "deterministic": det_ok,
+        })
+
+    overall_index.sort(key=lambda x: x["index_score"], reverse=True)
 
     out = {
         "benchmark_version": tools_reg.get("benchmark_version", "0.1.0"),
         "suite": "public",
         "tools": tools_reg.get("tools", []),
+        "overall_index": overall_index,
         "leaderboard": rows,
         "hidden_leaderboard": hidden_rows,
+        "realworld": rw_res,
     }
     out_path = ROOT / "docs" / "data" / "leaderboard.json"
     out_path.parent.mkdir(parents=True, exist_ok=True)
